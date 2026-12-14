@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daily Blog Studio</title>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -151,7 +150,26 @@
     .topic-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .topic-bar input { flex: 1; min-width: 220px; }
 
-    /* LEGAL IMAGE & BANNER BOX */
+    .error-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      font-size: 13px;
+    }
+
+    .ok-banner {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      font-size: 12.5px;
+    }
+
     .image-box {
       display: flex;
       gap: 16px;
@@ -273,7 +291,7 @@
     }
     .modal-box {
       background: #ffffff;
-      width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
       border-radius: 14px; padding: 22px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.2);
     }
@@ -357,7 +375,7 @@
         <label for="topicInput">Your Blog Topic (Click any trend on the left or type your own):</label>
         <div class="topic-bar">
           <input type="text" id="topicInput" placeholder="Select a topic from the left..." />
-          <select id="imageCountSelect" style="width:170px;" title="How many copyright-free pictures to add">
+          <select id="imageCountSelect" style="width:170px;">
             <option value="3" selected>🖼️ 3 Images (Best)</option>
             <option value="2">🖼️ 2 Images</option>
             <option value="1">🖼️ 1 Image</option>
@@ -366,8 +384,10 @@
         </div>
         <input type="hidden" id="contextInput" value="" />
 
+        <!-- CLEAR PERMANENT ERROR BOX FOR STEP 2 -->
+        <div id="step2Error" class="error-banner hidden"></div>
+
         <div id="editorSection" class="hidden" style="margin-top: 18px;">
-          <!-- ADSENSE-SAFE STOCK IMAGE PICKER -->
           <div class="image-box">
             <div class="image-preview-wrap" id="imgPreviewWrap">
               <span style="font-size:12px; color:#64748b;">Finding safe photos...</span>
@@ -388,7 +408,6 @@
             </div>
           </div>
 
-          <!-- CUSTOM 100% COPYRIGHT-FREE BANNER GENERATOR -->
           <div id="bannerBox" class="banner-box hidden">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <strong style="font-size:13px;">🎨 100% Original Thumbnail (Zero Copyright Risk)</strong>
@@ -426,11 +445,11 @@
         </div>
       </section>
 
-      <section id="publishCard" class="card hidden">
+      <section id="publishCard" class="card">
         <span class="step-badge">Step 3</span>
         <h2>Send to Your Blogger Blog</h2>
         <p style="font-size:13.5px; color:#475569;">
-          All selected <strong>copyright-free pictures + credits</strong> are included inside your post!
+          Generate your blog in Step 2 first, then click <strong>Send to Blogger</strong> or <strong>Copy Full Post</strong>.
         </p>
 
         <div class="publish-row">
@@ -446,6 +465,7 @@
           </div>
         </div>
 
+        <div id="publishError" class="error-banner hidden"></div>
         <div id="publishResult" class="result-banner hidden"></div>
       </section>
     </div>
@@ -461,7 +481,7 @@
       <div class="section-box">
         <strong>1. Free AI Writer Key</strong>
         <p style="font-size:12px; color:#64748b; margin-top:2px;">
-          Get a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.
+          Get a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (or <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq Console</a>).
         </p>
         <label for="aiProviderSelect">Provider</label>
         <select id="aiProviderSelect">
@@ -469,9 +489,12 @@
           <option value="groq">Groq Cloud (Free &amp; Fast)</option>
         </select>
         <label for="aiKeyInput">API Key</label>
-        <input type="password" id="aiKeyInput" placeholder="Paste Gemini or Groq key..." />
-        <label for="aiModelInput">AI Model Name</label>
+        <input type="password" id="aiKeyInput" placeholder="Paste Gemini (AIza...) or Groq (gsk_...) key..." />
+        <label for="aiModelInput">AI Model Name (Auto-detected when you test!)</label>
         <input type="text" id="aiModelInput" value="gemini-3.5-flash-lite" />
+        <button id="testAiBtn" class="btn btn-light btn-sm" style="margin-top:8px;">🧪 Test AI Key &amp; Auto-Fix Model</button>
+        <div id="aiTestStatus" class="hidden"></div>
+
         <label for="pexelsKeyInput">Pexels API Key (Optional — Extra HD Photos)</label>
         <input type="password" id="pexelsKeyInput" placeholder="Optional (Free CC0/Openverse photos work without a key)" />
       </div>
@@ -482,9 +505,10 @@
           Open <a href="https://developers.google.com/oauthplayground" target="_blank" rel="noopener">Google OAuth Playground</a> &rarr;
           Enter scope: <code>https://www.googleapis.com/auth/blogger</code> &rarr; Authorize &amp; Exchange for Access Token:
         </p>
-        <label for="bloggerTokenInput">Blogger Access Token</label>
+        <label for="bloggerTokenInput">Blogger Access Token (Valid 1 hour)</label>
         <input type="password" id="bloggerTokenInput" placeholder="Paste ya29... access token" />
         <button id="fetchBlogsBtn" class="btn btn-light btn-sm" style="margin-top:8px;">🔍 Find My Blogger Blog</button>
+        <div id="bloggerTestStatus" class="hidden"></div>
 
         <label for="blogSelect">Select Your Blog</label>
         <select id="blogSelect">
@@ -545,8 +569,8 @@
       topicInput: document.getElementById("topicInput"),
       contextInput: document.getElementById("contextInput"),
       generateBtn: document.getElementById("generateBtn"),
+      step2Error: document.getElementById("step2Error"),
       editorSection: document.getElementById("editorSection"),
-      publishCard: document.getElementById("publishCard"),
       imgPreviewWrap: document.getElementById("imgPreviewWrap"),
       imgMeta: document.getElementById("imgMeta"),
       prevImgBtn: document.getElementById("prevImgBtn"),
@@ -568,6 +592,7 @@
       publishTypeSelect: document.getElementById("publishTypeSelect"),
       copyPostBtn: document.getElementById("copyPostBtn"),
       postBloggerBtn: document.getElementById("postBloggerBtn"),
+      publishError: document.getElementById("publishError"),
       publishResult: document.getElementById("publishResult"),
       aiBadge: document.getElementById("aiBadge"),
       bloggerBadge: document.getElementById("bloggerBadge"),
@@ -577,9 +602,12 @@
       aiProviderSelect: document.getElementById("aiProviderSelect"),
       aiKeyInput: document.getElementById("aiKeyInput"),
       aiModelInput: document.getElementById("aiModelInput"),
+      testAiBtn: document.getElementById("testAiBtn"),
+      aiTestStatus: document.getElementById("aiTestStatus"),
       pexelsKeyInput: document.getElementById("pexelsKeyInput"),
       bloggerTokenInput: document.getElementById("bloggerTokenInput"),
       fetchBlogsBtn: document.getElementById("fetchBlogsBtn"),
+      bloggerTestStatus: document.getElementById("bloggerTestStatus"),
       blogSelect: document.getElementById("blogSelect"),
       blogIdInput: document.getElementById("blogIdInput"),
       saveSettingsBtn: document.getElementById("saveSettingsBtn"),
@@ -642,12 +670,18 @@
     function showToast(msg) {
       el.toast.textContent = msg;
       el.toast.classList.remove("hidden");
-      setTimeout(function () { el.toast.classList.add("hidden"); }, 3400);
+      setTimeout(function () { el.toast.classList.add("hidden"); }, 3500);
+    }
+
+    function showBoxMessage(targetEl, htmlMsg, isError) {
+      targetEl.className = isError ? "error-banner" : "ok-banner";
+      targetEl.innerHTML = htmlMsg;
+      targetEl.classList.remove("hidden");
     }
 
     function updateStatusBadges() {
       if (state.aiKey) {
-        el.aiBadge.textContent = "AI: Connected (" + state.provider.toUpperCase() + ")";
+        el.aiBadge.textContent = "AI: " + state.provider.toUpperCase() + " (" + state.model + ")";
         el.aiBadge.classList.add("connected");
       } else {
         el.aiBadge.textContent = "AI: Demo Mode";
@@ -670,6 +704,85 @@
       el.wordCountBadge.textContent = count + " words • " + imgCount + " photo(s)" + (count >= 750 ? " ✅" : "");
     }
 
+    // ---------------- GEMINI AUTO-MODEL DETECTION & TEST ----------------
+
+    async function findWorkingGeminiModel(apiKey) {
+      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(apiKey));
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error((data.error && data.error.message) || "Invalid Gemini API Key");
+      }
+      const models = (data.models || []).filter(function (m) {
+        const methods = m.supportedGenerationMethods || [];
+        const id = (m.name || "").toLowerCase();
+        return methods.indexOf("generateContent") !== -1 &&
+          id.indexOf("embedding") === -1 &&
+          id.indexOf("imagen") === -1 &&
+          id.indexOf("veo") === -1 &&
+          id.indexOf("tts") === -1 &&
+          id.indexOf("aqa") === -1;
+      }).map(function (m) { return m.name.replace("models/", ""); });
+
+      if (!models.length) throw new Error("No text generation models enabled for this API key.");
+
+      // Prefer fast free-tier models in order
+      const preferredOrder = [
+        "gemini-3.5-flash-lite",
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-lite",
+        "gemini-flash-latest"
+      ];
+      for (let i = 0; i < preferredOrder.length; i++) {
+        if (models.indexOf(preferredOrder[i]) !== -1) return preferredOrder[i];
+      }
+      // Otherwise pick first flash model or first available model
+      const anyFlash = models.find(function (m) { return m.indexOf("flash") !== -1; });
+      return anyFlash || models[0];
+    }
+
+    async function callGeminiWithAutoFallback(apiKey, modelName, prompt) {
+      async function attempt(m) {
+        const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(m) + ":generateContent?key=" + encodeURIComponent(apiKey);
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.75 }
+          })
+        });
+        const data = await res.json();
+        return { ok: res.ok, data: data };
+      }
+
+      let resObj = await attempt(modelName);
+      if (resObj.ok && resObj.data.candidates) {
+        return resObj.data.candidates[0].content.parts[0].text;
+      }
+
+      const errMsg = (resObj.data.error && resObj.data.error.message) || "Gemini error";
+      // If model not available / not found, auto-detect allowed model and retry!
+      if (/model|not found|not available|supported/i.test(errMsg)) {
+        const bestModel = await findWorkingGeminiModel(apiKey);
+        state.model = bestModel;
+        el.aiModelInput.value = bestModel;
+        localStorage.setItem("dbs_model", bestModel);
+        updateStatusBadges();
+
+        resObj = await attempt(bestModel);
+        if (resObj.ok && resObj.data.candidates) {
+          return resObj.data.candidates[0].content.parts[0].text;
+        }
+        throw new Error((resObj.data.error && resObj.data.error.message) || errMsg);
+      }
+
+      throw new Error(errMsg);
+    }
+
+    // ---------------- SETTINGS MODAL ----------------
+
     function setupSettings() {
       el.openSettingsBtn.addEventListener("click", function () {
         el.aiProviderSelect.value = state.provider;
@@ -678,6 +791,8 @@
         el.pexelsKeyInput.value = state.pexelsKey;
         el.bloggerTokenInput.value = state.bloggerToken;
         el.blogIdInput.value = state.blogId;
+        el.aiTestStatus.classList.add("hidden");
+        el.bloggerTestStatus.classList.add("hidden");
         el.settingsModal.classList.remove("hidden");
       });
 
@@ -689,32 +804,70 @@
         el.aiModelInput.value = el.aiProviderSelect.value === "gemini" ? "gemini-3.5-flash-lite" : "llama-3.3-70b-versatile";
       });
 
+      el.testAiBtn.addEventListener("click", async function () {
+        const provider = el.aiProviderSelect.value;
+        const key = el.aiKeyInput.value.trim();
+        const model = el.aiModelInput.value.trim();
+        if (!key) {
+          showBoxMessage(el.aiTestStatus, "Please paste your API Key first.", true);
+          return;
+        }
+        el.testAiBtn.disabled = true;
+        el.testAiBtn.textContent = "Testing...";
+        try {
+          if (provider === "gemini") {
+            const reply = await callGeminiWithAutoFallback(key, model || "gemini-3.5-flash-lite", "Say OK in 2 words.");
+            el.aiModelInput.value = state.model;
+            showBoxMessage(el.aiTestStatus, "✅ <strong>Gemini Connected!</strong> Working model: <code>" + escapeHtml(state.model) + "</code> (Reply: " + escapeHtml(reply.slice(0, 30)) + ")", false);
+          } else {
+            const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+              body: JSON.stringify({ model: model || "llama-3.3-70b-versatile", messages: [{ role: "user", content: "Say OK." }] })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error((data.error && data.error.message) || "Groq key error");
+            showBoxMessage(el.aiTestStatus, "✅ <strong>Groq Connected!</strong> Ready to write.", false);
+          }
+        } catch (err) {
+          showBoxMessage(el.aiTestStatus, "❌ <strong>AI Error:</strong> " + escapeHtml(err.message), true);
+        } finally {
+          el.testAiBtn.disabled = false;
+          el.testAiBtn.textContent = "🧪 Test AI Key & Auto-Fix Model";
+        }
+      });
+
       el.fetchBlogsBtn.addEventListener("click", async function () {
         const token = el.bloggerTokenInput.value.trim();
-        if (!token) { showToast("Paste your Blogger Access Token first."); return; }
+        if (!token) {
+          showBoxMessage(el.bloggerTestStatus, "Paste your Blogger Access Token first.", true);
+          return;
+        }
         try {
+          el.fetchBlogsBtn.disabled = true;
           el.fetchBlogsBtn.textContent = "Checking...";
           const res = await fetch("https://www.googleapis.com/blogger/v3/users/self/blogs", {
             headers: { "Authorization": "Bearer " + token }
           });
           const data = await res.json();
-          if (!res.ok) throw new Error((data.error && data.error.message) || "Invalid token");
+          if (!res.ok) throw new Error((data.error && data.error.message) || "Invalid or expired token");
           el.blogSelect.innerHTML = "";
           (data.items || []).forEach(function (b) {
             const opt = document.createElement("option");
             opt.value = b.id;
-            opt.textContent = b.name;
+            opt.textContent = b.name + " (" + b.url + ")";
             el.blogSelect.appendChild(opt);
           });
           if (data.items && data.items[0]) {
             el.blogIdInput.value = data.items[0].id;
-            showToast("Connected! Found: " + data.items[0].name);
+            showBoxMessage(el.bloggerTestStatus, "✅ <strong>Blogger Connected!</strong> Found: " + escapeHtml(data.items[0].name), false);
           } else {
-            showToast("No Blogger blog found on this account.");
+            showBoxMessage(el.bloggerTestStatus, "Connected, but no blog found on this Google account. Create a blog at blogger.com first.", true);
           }
         } catch (err) {
-          showToast("Error: " + err.message);
+          showBoxMessage(el.bloggerTestStatus, "❌ <strong>Blogger Error:</strong> " + escapeHtml(err.message) + " (Note: OAuth Playground tokens expire after 1 hour.)", true);
         } finally {
+          el.fetchBlogsBtn.disabled = false;
           el.fetchBlogsBtn.textContent = "🔍 Find My Blogger Blog";
         }
       });
@@ -731,7 +884,7 @@
         state.bloggerToken = el.bloggerTokenInput.value.trim();
         state.blogId = el.blogIdInput.value.trim();
         const opt = el.blogSelect.options[el.blogSelect.selectedIndex];
-        state.blogName = (opt && opt.value) ? opt.text : state.blogId;
+        state.blogName = (opt && opt.value) ? opt.text.split(" (")[0] : state.blogId;
 
         localStorage.setItem("dbs_provider", state.provider);
         localStorage.setItem("dbs_ai_key", state.aiKey);
@@ -746,6 +899,8 @@
         showToast("Settings saved!");
       });
     }
+
+    // ---------------- LIVE TRENDS ----------------
 
     function stripHtml(html) {
       const d = document.createElement("div");
@@ -830,6 +985,8 @@
     async function generateMoreIdeas() {
       const niche = el.niche.value;
       const regionLabel = el.region.value === "IN" ? "India" : "Global";
+      el.step2Error.classList.add("hidden");
+
       if (!state.aiKey) {
         renderTrends([
           { title: "How Beginners Can Start With " + niche + " Today (" + regionLabel + ")", source: "Fresh Idea", summary: "" },
@@ -852,7 +1009,7 @@
         });
         renderTrends(items);
       } catch (err) {
-        showToast("Error: " + err.message);
+        showBoxMessage(el.step2Error, "❌ <strong>AI Error:</strong> " + escapeHtml(err.message), true);
       } finally {
         el.moreIdeasBtn.disabled = false;
         el.moreIdeasBtn.textContent = "✨ New Ideas";
@@ -861,15 +1018,7 @@
 
     async function callAI(prompt) {
       if (state.provider === "gemini") {
-        const model = state.model || "gemini-3.5-flash-lite";
-        const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(state.aiKey);
-        const res = await fetch(url, {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.75 } })
-        });
-        const data = await res.json();
-        if (!data.candidates) throw new Error((data.error && data.error.message) || "Gemini Error");
-        return data.candidates[0].content.parts[0].text;
+        return await callGeminiWithAutoFallback(state.aiKey, state.model || "gemini-3.5-flash-lite", prompt);
       } else {
         const model = state.model || "llama-3.3-70b-versatile";
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
@@ -885,13 +1034,18 @@
 
     async function generateBlog() {
       const topic = el.topicInput.value.trim();
-      if (!topic) { showToast("Pick a topic on the left or type one first!"); return; }
+      el.step2Error.classList.add("hidden");
+      if (!topic) {
+        showBoxMessage(el.step2Error, "Please click any topic on the left or type a topic above first.", true);
+        return;
+      }
 
       const niche = el.niche.value;
       const regionLabel = el.region.value === "IN" ? "India" : "Global";
       el.generateBtn.disabled = true;
       el.generateBtn.textContent = "⏳ Writing...";
       el.publishResult.classList.add("hidden");
+      el.publishError.classList.add("hidden");
 
       try {
         let raw = "";
@@ -960,16 +1114,14 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
         el.articleEditor.innerHTML = mdToHtml(bodyMd);
 
         el.editorSection.classList.remove("hidden");
-        el.publishCard.classList.remove("hidden");
 
-        // Fetch multiple images & auto-insert middle images into sections
         await fetchLegalImages(imgKw, niche, true);
         if (!el.bannerBox.classList.contains("hidden")) drawCustomBanner();
         updateWordCount();
         el.rawHtmlBox.value = buildFullPostHtml();
         showToast("Blog + multiple copyright-free images ready!");
       } catch (err) {
-        showToast("Error: " + err.message);
+        showBoxMessage(el.step2Error, "❌ <strong>AI Error:</strong> " + escapeHtml(err.message) + "<br/><small>Click ⚙️ Settings &rarr; '🧪 Test AI Key & Auto-Fix Model' to check your key.</small>", true);
       } finally {
         el.generateBtn.disabled = false;
         el.generateBtn.textContent = "✨ Write Unique Blog";
@@ -1005,8 +1157,6 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
       return html;
     }
 
-    // ---------------- MULTI-SOURCE & MULTI-IMAGE ENGINE ----------------
-
     function createFigureNode(img, altText) {
       const fig = document.createElement("figure");
       fig.style.textAlign = "center";
@@ -1020,14 +1170,12 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
       if (targetTotal <= 1 || state.images.length < 2) return;
 
       const headings = el.articleEditor.querySelectorAll("h2");
-      // Insert Picture 2 before the 2nd or 3rd heading
       if (state.images[1] && headings.length >= 2) {
         const idx2 = headings.length >= 3 ? 2 : 1;
         const fig2 = createFigureNode(state.images[1], headings[idx2].textContent || el.postTitleInput.value);
         headings[idx2].parentNode.insertBefore(fig2, headings[idx2]);
       }
 
-      // Insert Picture 3 before a later heading if 3 images selected
       if (targetTotal >= 3 && state.images[2] && headings.length >= 4) {
         const idx3 = headings.length - 1;
         const fig3 = createFigureNode(state.images[2], headings[idx3].textContent || el.postTitleInput.value);
@@ -1045,7 +1193,7 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
       el.articleEditor.appendChild(fig);
       updateWordCount();
       el.rawHtmlBox.value = buildFullPostHtml();
-      showToast("Extra photo added to the bottom of your article!");
+      showToast("Extra photo added to your article!");
     }
 
     async function searchPexels(query) {
@@ -1115,14 +1263,8 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
         if (state.images.length >= 6) break;
         const q = searchQueue[i];
         let found = await searchPexels(q);
-        if (found.length < 2) {
-          const ov = await searchOpenverse(q);
-          found = found.concat(ov);
-        }
-        if (found.length < 2) {
-          const wm = await searchWikimedia(q);
-          found = found.concat(wm);
-        }
+        if (found.length < 2) found = found.concat(await searchOpenverse(q));
+        if (found.length < 2) found = found.concat(await searchWikimedia(q));
 
         found.forEach(function (item) {
           if (!seenUrls[item.url]) {
@@ -1132,9 +1274,7 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
         });
       }
 
-      if (shouldAutoInsert) {
-        autoDistributeSectionImages();
-      }
+      if (shouldAutoInsert) autoDistributeSectionImages();
       renderCurrentImage();
     }
 
@@ -1213,6 +1353,11 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
     }
 
     function copyFullPost() {
+      if (el.editorSection.classList.contains("hidden")) {
+        showBoxMessage(el.publishError, "Please generate a blog post in Step 2 first!", true);
+        return;
+      }
+      el.publishError.classList.add("hidden");
       const html = el.rawHtmlBox.classList.contains("hidden") ? buildFullPostHtml() : el.rawHtmlBox.value;
       const temp = document.createElement("div");
       temp.style.position = "fixed"; temp.style.left = "-9999px";
@@ -1230,11 +1375,18 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
     }
 
     async function sendToBlogger() {
-      if (!state.bloggerToken || !state.blogId) {
-        el.settingsModal.classList.remove("hidden");
-        showToast("Connect your Blogger account in Settings first.");
+      el.publishError.classList.add("hidden");
+      el.publishResult.classList.add("hidden");
+
+      if (el.editorSection.classList.contains("hidden")) {
+        showBoxMessage(el.publishError, "Please generate a blog post in Step 2 first!", true);
         return;
       }
+      if (!state.bloggerToken || !state.blogId) {
+        showBoxMessage(el.publishError, "Blogger is not connected. Click <strong>⚙️ Settings</strong> at the top to connect Blogger.", true);
+        return;
+      }
+
       const isDraft = el.publishTypeSelect.value === "draft";
       const html = el.rawHtmlBox.classList.contains("hidden") ? buildFullPostHtml() : el.rawHtmlBox.value;
       const labels = el.postTagsInput.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
@@ -1253,7 +1405,12 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
           })
         });
         const data = await res.json();
-        if (!res.ok) throw new Error((data.error && data.error.message) || "Token expired or error");
+        if (!res.ok) {
+          if (res.status === 401) {
+            throw new Error("Your Blogger token expired (Google tokens only last 1 hour). Open ⚙️ Settings and get a fresh token from OAuth Playground.");
+          }
+          throw new Error((data.error && data.error.message) || "Failed to send to Blogger");
+        }
 
         el.publishResult.classList.remove("hidden");
         el.publishResult.innerHTML = isDraft
@@ -1261,7 +1418,7 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
           : `🎉 <strong>Published Live!</strong> <a href="${escapeHtml(data.url)}" target="_blank" rel="noopener">View Live Post</a>`;
         showToast(isDraft ? "Saved to Blogger Drafts!" : "Published Live!");
       } catch (err) {
-        showToast("Blogger Error: " + err.message);
+        showBoxMessage(el.publishError, "❌ <strong>Blogger Error:</strong> " + escapeHtml(err.message), true);
       } finally {
         el.postBloggerBtn.disabled = false;
         el.postBloggerBtn.textContent = "🟠 Send to Blogger";
