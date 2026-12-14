@@ -47,7 +47,7 @@
       margin: 24px auto;
       padding: 0 18px;
       display: grid;
-      grid-template-columns: 350px 1fr;
+      grid-template-columns: 340px 1fr;
       gap: 22px;
       align-items: start;
     }
@@ -121,6 +121,7 @@
     .btn-success { background: #16a34a; color: #ffffff; }
     .btn-accent { background: #7c3aed; color: #ffffff; }
     .btn-light { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
+    .btn-light.active-slot { background: #0f172a; color: #ffffff; border-color: #0f172a; }
     .btn-full { width: 100%; margin-top: 10px; }
     .btn-sm { padding: 6px 11px; font-size: 12px; }
 
@@ -149,6 +150,8 @@
     .studio-stack { display: flex; flex-direction: column; gap: 18px; }
     .topic-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .topic-bar input { flex: 1; min-width: 220px; }
+    .options-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .options-row > div { flex: 1; min-width: 160px; }
 
     .error-banner {
       margin-top: 12px;
@@ -171,15 +174,26 @@
     }
 
     .image-box {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      flex-wrap: wrap;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 14px;
       margin-bottom: 16px;
+    }
+    .slot-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      align-items: center;
+    }
+    .image-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
     }
     .image-preview-wrap {
       width: 260px;
@@ -227,9 +241,9 @@
 
     .paper-editor {
       min-height: 360px;
-      max-height: 580px;
+      max-height: 600px;
       overflow-y: auto;
-      padding: 22px;
+      padding: 24px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       background: #ffffff;
@@ -238,13 +252,13 @@
       outline: none;
     }
     .paper-editor:focus { border-color: #2563eb; }
-    .paper-editor h2 { margin-top: 18px; margin-bottom: 8px; font-size: 19px; color: #0f172a; }
+    .paper-editor h2 { margin-top: 20px; margin-bottom: 8px; font-size: 19px; color: #0f172a; }
     .paper-editor h3 { margin-top: 14px; margin-bottom: 6px; font-size: 16px; color: #1e293b; }
     .paper-editor p { margin-bottom: 12px; }
     .paper-editor ul, .paper-editor ol { margin-left: 22px; margin-bottom: 12px; }
-    .paper-editor figure { margin: 16px 0; text-align: center; }
-    .paper-editor figure img { max-width: 100%; max-height: 320px; border-radius: 8px; object-fit: cover; }
-    .paper-editor figcaption { font-size: 12px; color: #64748b; margin-top: 4px; }
+    .paper-editor figure { margin: 18px 0; text-align: center; }
+    .paper-editor figure img { max-width: 100%; max-height: 330px; border-radius: 8px; object-fit: cover; }
+    .paper-editor figcaption { font-size: 12px; color: #64748b; margin-top: 5px; }
     .paper-editor pre {
       background: #0f172a; color: #f8fafc; padding: 12px; border-radius: 8px;
       overflow-x: auto; margin: 12px 0; font-size: 13px;
@@ -291,7 +305,7 @@
     }
     .modal-box {
       background: #ffffff;
-      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 510px; max-height: 90vh; overflow-y: auto;
       border-radius: 14px; padding: 22px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.2);
     }
@@ -327,12 +341,12 @@
   <header class="header">
     <div class="logo-area">
       <h1>📝 Daily Blog Studio</h1>
-      <p>Simple 3-Step Tool: Pick Trend &rarr; Generate Unique Post + Multiple Safe Images &rarr; Post to Blogger</p>
+      <p>Simple 3-Step Tool: Pick Trend &rarr; Write Blog + Place 3 Topic Photos &rarr; Post to Blogger</p>
     </div>
     <div class="header-right">
       <span id="aiBadge" class="status-dot">AI: Demo Mode</span>
       <span id="bloggerBadge" class="status-dot">Blogger: Not Connected</span>
-      <button id="openSettingsBtn" class="btn btn-light btn-sm">⚙️ Settings (AI &amp; Blogger)</button>
+      <button id="openSettingsBtn" class="btn btn-light btn-sm">⚙️ Settings (AI, Photos &amp; Blogger)</button>
     </div>
   </header>
 
@@ -370,40 +384,62 @@
     <div class="studio-stack">
       <section class="card">
         <span class="step-badge">Step 2</span>
-        <h2>Generate Unique Blog &amp; Multiple Safe Images</h2>
+        <h2>Generate Blog &amp; Topic Photographs</h2>
 
         <label for="topicInput">Your Blog Topic (Click any trend on the left or type your own):</label>
         <div class="topic-bar">
           <input type="text" id="topicInput" placeholder="Select a topic from the left..." />
-          <select id="imageCountSelect" style="width:170px;">
-            <option value="3" selected>🖼️ 3 Images (Best)</option>
-            <option value="2">🖼️ 2 Images</option>
-            <option value="1">🖼️ 1 Image</option>
-          </select>
           <button id="generateBtn" class="btn btn-primary">✨ Write Unique Blog</button>
+        </div>
+
+        <div class="options-row">
+          <div>
+            <label for="wordLengthSelect">Article Length</label>
+            <select id="wordLengthSelect">
+              <option value="650">Short (~650 words)</option>
+              <option value="1000">Medium (~1,000 words)</option>
+              <option value="1350" selected>Long Format (1,000–1,500 words — Best for AdSense)</option>
+            </select>
+          </div>
+          <div>
+            <label for="imageCountSelect">Pictures in Blog</label>
+            <select id="imageCountSelect">
+              <option value="3" selected>3 Pictures (Top + 2 Sections)</option>
+              <option value="2">2 Pictures (Top + Middle)</option>
+              <option value="1">1 Picture (Top Only)</option>
+            </select>
+          </div>
         </div>
         <input type="hidden" id="contextInput" value="" />
 
-        <!-- CLEAR PERMANENT ERROR BOX FOR STEP 2 -->
         <div id="step2Error" class="error-banner hidden"></div>
 
         <div id="editorSection" class="hidden" style="margin-top: 18px;">
+          <!-- MULTI-SLOT PHOTO MANAGER -->
           <div class="image-box">
-            <div class="image-preview-wrap" id="imgPreviewWrap">
-              <span style="font-size:12px; color:#64748b;">Finding safe photos...</span>
+            <div class="slot-tabs">
+              <span style="font-size:12px; font-weight:700; color:#475569;">Edit Photo:</span>
+              <button class="btn btn-light btn-sm active-slot" data-slot="0">📸 Photo 1 (Top)</button>
+              <button class="btn btn-light btn-sm" data-slot="1">📸 Photo 2 (Middle)</button>
+              <button class="btn btn-light btn-sm" data-slot="2">📸 Photo 3 (Lower)</button>
+              <span class="adsense-safe-tag" style="margin-left:auto;">✅ AdSense Safe</span>
             </div>
-            <div class="image-controls">
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span style="font-weight:700; font-size:13.5px;">🖼️ Top Featured Photo</span>
-                <span class="adsense-safe-tag">✅ AdSense Safe</span>
+
+            <div class="image-row">
+              <div class="image-preview-wrap" id="imgPreviewWrap">
+                <span style="font-size:12px; color:#64748b;">Finding photos...</span>
               </div>
-              <div id="imgMeta" class="image-meta">Searching commercial-free photos...</div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button id="prevImgBtn" class="btn btn-light btn-sm">◀ Prev</button>
-                <button id="nextImgBtn" class="btn btn-light btn-sm">Next ▶</button>
-                <button id="insertExtraImgBtn" class="btn btn-success btn-sm">➕ Add Into Post</button>
-                <button id="searchCustomImgBtn" class="btn btn-light btn-sm">🔍 Search</button>
-                <button id="makeBannerBtn" class="btn btn-accent btn-sm">🎨 Banner</button>
+              <div class="image-controls">
+                <div id="imgMeta" class="image-meta">Searching topic photos...</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button id="prevImgBtn" class="btn btn-light btn-sm">◀ Prev</button>
+                  <button id="nextImgBtn" class="btn btn-light btn-sm">Next ▶</button>
+                  <button id="searchCustomImgBtn" class="btn btn-primary btn-sm">🔍 Search Photo for This Spot</button>
+                  <button id="makeBannerBtn" class="btn btn-accent btn-sm">🎨 Custom Banner</button>
+                </div>
+                <p style="font-size:11.5px; color:#64748b;">
+                  Tip: Want ultra-crisp photos? Add a free 30-sec <a href="https://pixabay.com/api/docs/" target="_blank" rel="noopener">Pixabay Key</a> in ⚙️ Settings!
+                </p>
               </div>
             </div>
           </div>
@@ -431,7 +467,7 @@
           </div>
 
           <div class="info-bar">
-            <span>✏️ <strong>Preview &amp; Edit:</strong> Top photo + section photos are added automatically. Click inside to edit text!</span>
+            <span>✏️ <strong>Preview &amp; Edit:</strong> All photos are placed inside their sections below. Click anywhere to edit!</span>
             <span id="wordCountBadge">0 words</span>
           </div>
 
@@ -490,20 +526,28 @@
         </select>
         <label for="aiKeyInput">API Key</label>
         <input type="password" id="aiKeyInput" placeholder="Paste Gemini (AIza...) or Groq (gsk_...) key..." />
-        <label for="aiModelInput">AI Model Name (Auto-detected when you test!)</label>
+        <label for="aiModelInput">AI Model Name</label>
         <input type="text" id="aiModelInput" value="gemini-3.5-flash-lite" />
         <button id="testAiBtn" class="btn btn-light btn-sm" style="margin-top:8px;">🧪 Test AI Key &amp; Auto-Fix Model</button>
         <div id="aiTestStatus" class="hidden"></div>
-
-        <label for="pexelsKeyInput">Pexels API Key (Optional — Extra HD Photos)</label>
-        <input type="password" id="pexelsKeyInput" placeholder="Optional (Free CC0/Openverse photos work without a key)" />
       </div>
 
       <div class="section-box">
-        <strong>2. Connect Blogger Account</strong>
+        <strong>2. Free Topic Photo Keys (Recommended for Best Photos!)</strong>
+        <p style="font-size:12px; color:#64748b; margin-top:2px;">
+          Get a free instant key at <a href="https://pixabay.com/api/docs/" target="_blank" rel="noopener">Pixabay API</a> (scroll down after login to see your key) or <a href="https://www.pexels.com/api/" target="_blank" rel="noopener">Pexels API</a>.
+        </p>
+        <label for="pixabayKeyInput">Pixabay API Key (Best for All 6 Niches + Anime Art)</label>
+        <input type="password" id="pixabayKeyInput" placeholder="Optional: Paste Pixabay API key..." />
+        <label for="pexelsKeyInput">Pexels API Key (Optional Extra Photos)</label>
+        <input type="password" id="pexelsKeyInput" placeholder="Optional: Paste Pexels API key..." />
+      </div>
+
+      <div class="section-box">
+        <strong>3. Connect Blogger Account</strong>
         <p style="font-size:12px; color:#64748b; margin-top:4px;">
           Open <a href="https://developers.google.com/oauthplayground" target="_blank" rel="noopener">Google OAuth Playground</a> &rarr;
-          Enter scope: <code>https://www.googleapis.com/auth/blogger</code> &rarr; Authorize &amp; Exchange for Access Token:
+          Scope: <code>https://www.googleapis.com/auth/blogger</code> &rarr; Authorize &amp; Exchange for Access Token:
         </p>
         <label for="bloggerTokenInput">Blogger Access Token (Valid 1 hour)</label>
         <input type="password" id="bloggerTokenInput" placeholder="Paste ya29... access token" />
@@ -531,24 +575,27 @@
       provider: localStorage.getItem("dbs_provider") || "gemini",
       aiKey: localStorage.getItem("dbs_ai_key") || "",
       model: (!storedModel || storedModel === "gemini-2.5-flash") ? "gemini-3.5-flash-lite" : storedModel,
+      pixabayKey: localStorage.getItem("dbs_pixabay_key") || "",
       pexelsKey: localStorage.getItem("dbs_pexels_key") || "",
       bloggerToken: localStorage.getItem("dbs_blogger_token") || "",
       blogId: localStorage.getItem("dbs_blog_id") || "",
       blogName: localStorage.getItem("dbs_blog_name") || "",
       trends: [],
-      images: [],
-      imgIndex: 0,
+      // Each slot (0, 1, 2) holds its own list of topic-matched photos + selected index
+      slotImages: [[], [], []],
+      slotIndex: [0, 0, 0],
+      activeSlot: 0,
       bannerThemeIndex: 0,
       seoDesc: ""
     };
 
     const NICHE_FALLBACK_KEYWORDS = {
-      "Technology and Coding": ["software developer coding", "laptop programming", "computer server"],
-      "Education": ["students studying library", "university books", "classroom learning"],
-      "Agriculture": ["green farm field", "agriculture crops", "farmer tractor"],
-      "Personal Finance Education": ["calculator money finance", "savings coins", "business desk"],
-      "AI Tools and Tutorials": ["robot technology", "digital circuit", "futuristic computer"],
-      "New Trending Anime": ["tokyo night street", "japanese cherry blossom", "japan lantern"]
+      "Technology and Coding": ["software coding laptop", "computer programming screen", "modern technology desk"],
+      "Education": ["students studying library", "books notebook desk", "university classroom"],
+      "Agriculture": ["green farm crops", "farmer agriculture field", "tractor farming harvest"],
+      "Personal Finance Education": ["money savings calculator", "financial planning desk", "coins jar investment"],
+      "AI Tools and Tutorials": ["artificial intelligence robot", "futuristic digital technology", "laptop workspace modern"],
+      "New Trending Anime": ["tokyo neon night", "japanese cherry blossom", "japan traditional lantern"]
     };
 
     const BANNER_THEMES = [
@@ -562,6 +609,7 @@
     const el = {
       niche: document.getElementById("nicheSelect"),
       region: document.getElementById("regionSelect"),
+      wordLength: document.getElementById("wordLengthSelect"),
       imageCount: document.getElementById("imageCountSelect"),
       loadTrendsBtn: document.getElementById("loadTrendsBtn"),
       moreIdeasBtn: document.getElementById("moreIdeasBtn"),
@@ -575,7 +623,6 @@
       imgMeta: document.getElementById("imgMeta"),
       prevImgBtn: document.getElementById("prevImgBtn"),
       nextImgBtn: document.getElementById("nextImgBtn"),
-      insertExtraImgBtn: document.getElementById("insertExtraImgBtn"),
       searchCustomImgBtn: document.getElementById("searchCustomImgBtn"),
       makeBannerBtn: document.getElementById("makeBannerBtn"),
       bannerBox: document.getElementById("bannerBox"),
@@ -604,6 +651,7 @@
       aiModelInput: document.getElementById("aiModelInput"),
       testAiBtn: document.getElementById("testAiBtn"),
       aiTestStatus: document.getElementById("aiTestStatus"),
+      pixabayKeyInput: document.getElementById("pixabayKeyInput"),
       pexelsKeyInput: document.getElementById("pexelsKeyInput"),
       bloggerTokenInput: document.getElementById("bloggerTokenInput"),
       fetchBlogsBtn: document.getElementById("fetchBlogsBtn"),
@@ -622,22 +670,51 @@
       el.moreIdeasBtn.addEventListener("click", generateMoreIdeas);
       el.generateBtn.addEventListener("click", generateBlog);
 
+      // Photo slot switcher (Photo 1 / Photo 2 / Photo 3)
+      document.querySelectorAll("[data-slot]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-slot]").forEach(function (b) { b.classList.remove("active-slot"); });
+          btn.classList.add("active-slot");
+          state.activeSlot = parseInt(btn.getAttribute("data-slot"), 10);
+          renderSlotPreview();
+        });
+      });
+
       el.prevImgBtn.addEventListener("click", function () {
-        if (state.images.length) {
-          state.imgIndex = (state.imgIndex - 1 + state.images.length) % state.images.length;
-          renderCurrentImage();
+        const s = state.activeSlot;
+        const list = state.slotImages[s];
+        if (list.length) {
+          state.slotIndex[s] = (state.slotIndex[s] - 1 + list.length) % list.length;
+          updateSlotInEditor(s);
+          renderSlotPreview();
         }
       });
       el.nextImgBtn.addEventListener("click", function () {
-        if (state.images.length) {
-          state.imgIndex = (state.imgIndex + 1) % state.images.length;
-          renderCurrentImage();
+        const s = state.activeSlot;
+        const list = state.slotImages[s];
+        if (list.length) {
+          state.slotIndex[s] = (state.slotIndex[s] + 1) % list.length;
+          updateSlotInEditor(s);
+          renderSlotPreview();
         }
       });
-      el.insertExtraImgBtn.addEventListener("click", insertCurrentImageIntoArticle);
-      el.searchCustomImgBtn.addEventListener("click", function () {
-        const q = prompt("Type 1-2 simple words for copyright-free photos (e.g., farming, laptop, money, japan):");
-        if (q && q.trim()) fetchLegalImages(q.trim(), el.niche.value, false);
+      el.searchCustomImgBtn.addEventListener("click", async function () {
+        const s = state.activeSlot;
+        const q = prompt("Type 2-3 simple words for Photo " + (s + 1) + " (e.g., tractor field, laptop code, japan neon):");
+        if (q && q.trim()) {
+          el.imgPreviewWrap.innerHTML = "<span style='font-size:12px; color:#64748b;'>Searching...</span>";
+          const found = await searchSingleSlotPhotos(q.trim(), el.niche.value);
+          if (found.length) {
+            state.slotImages[s] = found;
+            state.slotIndex[s] = 0;
+            updateSlotInEditor(s);
+            renderSlotPreview();
+            showToast("Updated Photo " + (s + 1) + "!");
+          } else {
+            renderSlotPreview();
+            showToast("No photos found for that word. Try simpler words.");
+          }
+        }
       });
 
       el.makeBannerBtn.addEventListener("click", function () {
@@ -652,12 +729,16 @@
 
       el.articleEditor.addEventListener("input", function () {
         updateWordCount();
-        el.rawHtmlBox.value = buildFullPostHtml();
+        el.rawHtmlBox.value = el.articleEditor.innerHTML;
       });
 
       el.toggleHtmlBtn.addEventListener("click", function () {
         el.rawHtmlBox.classList.toggle("hidden");
-        el.rawHtmlBox.value = buildFullPostHtml();
+        el.rawHtmlBox.value = el.articleEditor.innerHTML;
+      });
+      el.rawHtmlBox.addEventListener("input", function () {
+        el.articleEditor.innerHTML = el.rawHtmlBox.value;
+        updateWordCount();
       });
 
       el.copyPostBtn.addEventListener("click", copyFullPost);
@@ -670,7 +751,7 @@
     function showToast(msg) {
       el.toast.textContent = msg;
       el.toast.classList.remove("hidden");
-      setTimeout(function () { el.toast.classList.add("hidden"); }, 3500);
+      setTimeout(function () { el.toast.classList.add("hidden"); }, 3400);
     }
 
     function showBoxMessage(targetEl, htmlMsg, isError) {
@@ -700,44 +781,32 @@
     function updateWordCount() {
       const text = (el.articleEditor.innerText || "").trim();
       const count = text ? text.split(/\s+/).length : 0;
-      const imgCount = el.articleEditor.querySelectorAll("img").length + (state.images.length ? 1 : 0);
-      el.wordCountBadge.textContent = count + " words • " + imgCount + " photo(s)" + (count >= 750 ? " ✅" : "");
+      const imgCount = el.articleEditor.querySelectorAll("img").length;
+      el.wordCountBadge.textContent = count + " words • " + imgCount + " photo(s)" + (count >= 800 ? " ✅" : "");
     }
 
-    // ---------------- GEMINI AUTO-MODEL DETECTION & TEST ----------------
+    // ---------------- GEMINI AUTO-MODEL DETECTION ----------------
 
     async function findWorkingGeminiModel(apiKey) {
       const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(apiKey));
       const data = await res.json();
-      if (!res.ok) {
-        throw new Error((data.error && data.error.message) || "Invalid Gemini API Key");
-      }
+      if (!res.ok) throw new Error((data.error && data.error.message) || "Invalid Gemini API Key");
       const models = (data.models || []).filter(function (m) {
         const methods = m.supportedGenerationMethods || [];
         const id = (m.name || "").toLowerCase();
         return methods.indexOf("generateContent") !== -1 &&
-          id.indexOf("embedding") === -1 &&
-          id.indexOf("imagen") === -1 &&
-          id.indexOf("veo") === -1 &&
-          id.indexOf("tts") === -1 &&
-          id.indexOf("aqa") === -1;
+          id.indexOf("embedding") === -1 && id.indexOf("imagen") === -1 &&
+          id.indexOf("veo") === -1 && id.indexOf("tts") === -1 && id.indexOf("aqa") === -1;
       }).map(function (m) { return m.name.replace("models/", ""); });
 
       if (!models.length) throw new Error("No text generation models enabled for this API key.");
-
-      // Prefer fast free-tier models in order
       const preferredOrder = [
-        "gemini-3.5-flash-lite",
-        "gemini-2.5-flash-lite",
-        "gemini-2.5-flash",
-        "gemini-2.0-flash",
-        "gemini-2.0-flash-lite",
-        "gemini-flash-latest"
+        "gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash",
+        "gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-flash-latest"
       ];
       for (let i = 0; i < preferredOrder.length; i++) {
         if (models.indexOf(preferredOrder[i]) !== -1) return preferredOrder[i];
       }
-      // Otherwise pick first flash model or first available model
       const anyFlash = models.find(function (m) { return m.indexOf("flash") !== -1; });
       return anyFlash || models[0];
     }
@@ -750,7 +819,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.75 }
+            generationConfig: { temperature: 0.75, maxOutputTokens: 4096 }
           })
         });
         const data = await res.json();
@@ -758,26 +827,19 @@
       }
 
       let resObj = await attempt(modelName);
-      if (resObj.ok && resObj.data.candidates) {
-        return resObj.data.candidates[0].content.parts[0].text;
-      }
+      if (resObj.ok && resObj.data.candidates) return resObj.data.candidates[0].content.parts[0].text;
 
       const errMsg = (resObj.data.error && resObj.data.error.message) || "Gemini error";
-      // If model not available / not found, auto-detect allowed model and retry!
       if (/model|not found|not available|supported/i.test(errMsg)) {
         const bestModel = await findWorkingGeminiModel(apiKey);
         state.model = bestModel;
         el.aiModelInput.value = bestModel;
         localStorage.setItem("dbs_model", bestModel);
         updateStatusBadges();
-
         resObj = await attempt(bestModel);
-        if (resObj.ok && resObj.data.candidates) {
-          return resObj.data.candidates[0].content.parts[0].text;
-        }
+        if (resObj.ok && resObj.data.candidates) return resObj.data.candidates[0].content.parts[0].text;
         throw new Error((resObj.data.error && resObj.data.error.message) || errMsg);
       }
-
       throw new Error(errMsg);
     }
 
@@ -788,6 +850,7 @@
         el.aiProviderSelect.value = state.provider;
         el.aiKeyInput.value = state.aiKey;
         el.aiModelInput.value = state.model;
+        el.pixabayKeyInput.value = state.pixabayKey;
         el.pexelsKeyInput.value = state.pexelsKey;
         el.bloggerTokenInput.value = state.bloggerToken;
         el.blogIdInput.value = state.blogId;
@@ -796,9 +859,7 @@
         el.settingsModal.classList.remove("hidden");
       });
 
-      el.closeSettingsBtn.addEventListener("click", function () {
-        el.settingsModal.classList.add("hidden");
-      });
+      el.closeSettingsBtn.addEventListener("click", function () { el.settingsModal.classList.add("hidden"); });
 
       el.aiProviderSelect.addEventListener("change", function () {
         el.aiModelInput.value = el.aiProviderSelect.value === "gemini" ? "gemini-3.5-flash-lite" : "llama-3.3-70b-versatile";
@@ -808,17 +869,14 @@
         const provider = el.aiProviderSelect.value;
         const key = el.aiKeyInput.value.trim();
         const model = el.aiModelInput.value.trim();
-        if (!key) {
-          showBoxMessage(el.aiTestStatus, "Please paste your API Key first.", true);
-          return;
-        }
+        if (!key) { showBoxMessage(el.aiTestStatus, "Please paste your API Key first.", true); return; }
         el.testAiBtn.disabled = true;
         el.testAiBtn.textContent = "Testing...";
         try {
           if (provider === "gemini") {
             const reply = await callGeminiWithAutoFallback(key, model || "gemini-3.5-flash-lite", "Say OK in 2 words.");
             el.aiModelInput.value = state.model;
-            showBoxMessage(el.aiTestStatus, "✅ <strong>Gemini Connected!</strong> Working model: <code>" + escapeHtml(state.model) + "</code> (Reply: " + escapeHtml(reply.slice(0, 30)) + ")", false);
+            showBoxMessage(el.aiTestStatus, "✅ <strong>Gemini Connected!</strong> Model: <code>" + escapeHtml(state.model) + "</code>", false);
           } else {
             const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
               method: "POST",
@@ -839,10 +897,7 @@
 
       el.fetchBlogsBtn.addEventListener("click", async function () {
         const token = el.bloggerTokenInput.value.trim();
-        if (!token) {
-          showBoxMessage(el.bloggerTestStatus, "Paste your Blogger Access Token first.", true);
-          return;
-        }
+        if (!token) { showBoxMessage(el.bloggerTestStatus, "Paste your Blogger Access Token first.", true); return; }
         try {
           el.fetchBlogsBtn.disabled = true;
           el.fetchBlogsBtn.textContent = "Checking...";
@@ -862,10 +917,10 @@
             el.blogIdInput.value = data.items[0].id;
             showBoxMessage(el.bloggerTestStatus, "✅ <strong>Blogger Connected!</strong> Found: " + escapeHtml(data.items[0].name), false);
           } else {
-            showBoxMessage(el.bloggerTestStatus, "Connected, but no blog found on this Google account. Create a blog at blogger.com first.", true);
+            showBoxMessage(el.bloggerTestStatus, "Connected, but no blog found on this Google account.", true);
           }
         } catch (err) {
-          showBoxMessage(el.bloggerTestStatus, "❌ <strong>Blogger Error:</strong> " + escapeHtml(err.message) + " (Note: OAuth Playground tokens expire after 1 hour.)", true);
+          showBoxMessage(el.bloggerTestStatus, "❌ <strong>Blogger Error:</strong> " + escapeHtml(err.message), true);
         } finally {
           el.fetchBlogsBtn.disabled = false;
           el.fetchBlogsBtn.textContent = "🔍 Find My Blogger Blog";
@@ -880,6 +935,7 @@
         state.provider = el.aiProviderSelect.value;
         state.aiKey = el.aiKeyInput.value.trim();
         state.model = el.aiModelInput.value.trim() || (state.provider === "gemini" ? "gemini-3.5-flash-lite" : "llama-3.3-70b-versatile");
+        state.pixabayKey = el.pixabayKeyInput.value.trim();
         state.pexelsKey = el.pexelsKeyInput.value.trim();
         state.bloggerToken = el.bloggerTokenInput.value.trim();
         state.blogId = el.blogIdInput.value.trim();
@@ -889,6 +945,7 @@
         localStorage.setItem("dbs_provider", state.provider);
         localStorage.setItem("dbs_ai_key", state.aiKey);
         localStorage.setItem("dbs_model", state.model);
+        localStorage.setItem("dbs_pixabay_key", state.pixabayKey);
         localStorage.setItem("dbs_pexels_key", state.pexelsKey);
         localStorage.setItem("dbs_blogger_token", state.bloggerToken);
         localStorage.setItem("dbs_blog_id", state.blogId);
@@ -1032,6 +1089,8 @@
       }
     }
 
+    // ---------------- BLOG GENERATOR (1000-1500 WORDS, CLEAN FORMATTING) ----------------
+
     async function generateBlog() {
       const topic = el.topicInput.value.trim();
       el.step2Error.classList.add("hidden");
@@ -1042,6 +1101,7 @@
 
       const niche = el.niche.value;
       const regionLabel = el.region.value === "IN" ? "India" : "Global";
+      const targetWords = el.wordLength.value;
       el.generateBtn.disabled = true;
       el.generateBtn.textContent = "⏳ Writing...";
       el.publishResult.classList.add("hidden");
@@ -1050,59 +1110,82 @@
       try {
         let raw = "";
         if (state.aiKey) {
-          const prompt = `Write a 100% original, friendly, ~1000-word blog post in clean Markdown.
+          const prompt = `Write a 100% original, engaging, human-sounding blog post in clean Markdown.
 Topic: ${topic}
 Category: ${niche}
 Audience: ${regionLabel}
-Rules:
-- Never copy sentences from any site. Write naturally like a helpful human.
+Target Word Count: Write thoroughly in ~${targetWords} words.
+
+FORMATTING & SAFETY RULES:
+- Use 5 to 6 clear ## Headings so the article is well-organized.
+- Keep paragraphs short (2 to 3 sentences each) so it is very easy to read on mobile. Use bullet points and numbered steps where helpful.
+- Never copy sentences from any site.
 - Strictly legal and safe (for Anime, only mention official platforms like Crunchyroll, Netflix, Muse Asia, Ani-One).
 - For Personal Finance or Agriculture, end with a short educational disclaimer.
 
-Start with these 4 lines:
+Start with these exact 6 lines:
 TITLE: <catchy SEO title>
 DESC: <short 150-char search description>
-IMG: <2 different simple photo searches separated by comma, e.g. "farmer green field, crop irrigation" or "laptop code, developer desk">
+IMG1: <2-3 simple visual photo nouns for the main topic, e.g. "solar panels green farm">
+IMG2: <2-3 simple visual photo nouns for the middle section, e.g. "farmer checking tablet crops">
+IMG3: <2-3 simple visual photo nouns for the later section, e.g. "organic harvest vegetables">
 TAGS: <3 comma-separated labels>
 ---
-Then write the article using 4-5 ## Headings, bullet points, FAQs, and Conclusion (no H1 title at top).`;
+Then write the complete blog post (do NOT put an H1 # title at the top). Include an Intro, 5-6 ## Headings, FAQs, and Conclusion.`;
           raw = await callAI(prompt);
         } else {
-          const kws = NICHE_FALLBACK_KEYWORDS[niche] || ["technology", "learning"];
+          const kws = NICHE_FALLBACK_KEYWORDS[niche] || ["technology", "learning", "workspace"];
           raw = `TITLE: ${topic}
 DESC: Easy-to-understand guide on ${topic} for ${regionLabel} readers.
-IMG: ${kws[0]}, ${kws[1] || kws[0]}
+IMG1: ${kws[0]}
+IMG2: ${kws[1] || kws[0]}
+IMG3: ${kws[2] || kws[0]}
 TAGS: ${niche}, Guide, ${regionLabel}
 ---
-*(Demo Mode — Add your free Google Gemini key in ⚙️ Settings to write full 1,000-word AI articles!)*
+*(Demo Mode — Add your free Google Gemini key in ⚙️ Settings to write full ${targetWords}-word live AI articles!)*
 
-## Why This Matters Today
-Understanding **${topic}** is becoming essential in **${niche}**. This guide explains the most important points in simple language so anyone can get started safely.
+In **${regionLabel}**, interest around **${topic}** is growing fast. Whether you are a student, creator, or beginner, understanding the basics clearly saves both time and effort.
 
-## Key Points to Remember
-- **Keep It Simple:** Focus on the main fundamentals before buying paid tools or courses.
-- **Use Official Sources:** Stick to legal, verified platforms and trusted educational portals.
-- **Stay Consistent:** Small steps every week bring real long-term progress.
+## Why ${topic} Matters Today
+Many readers start searching about **${niche}** without a structured roadmap. Having clear, verified steps helps you avoid common beginner mistakes and build real confidence.
+
+## Key Fundamentals You Should Know
+- **Start With Reliable Basics:** Focus on core principles before buying expensive tools or services.
+- **Always Verify Official Sources:** Stick to legal platforms, official portals, and trusted guides.
+- **Practice Step by Step:** Consistent weekly progress gives far better results than rushing.
 
 ## Practical Step-by-Step Guide
-Start by practicing one core concept each day. Keep notes on what works best for your goals in ${regionLabel}, and review official resources regularly.
+Begin by writing down your main goal for **${topic}**. Break that goal into small daily tasks that take 20 to 30 minutes to complete.
+
+Keep notes on what works best for you in **${regionLabel}**, and review official updates once a week so your knowledge stays fresh.
+
+## Common Mistakes to Avoid
+Many beginners try to skip foundational steps or rely on unverified shortcuts. Taking time to check reliable information protects your progress and keeps everything safe.
 
 ## Frequently Asked Questions
-**Is this beginner friendly?**  
-Yes, everything here is written for beginners in ${regionLabel}.
+**Q1: Is this guide suitable for complete beginners?**  
+Yes! Every section is explained in plain, easy-to-follow steps.
+
+**Q2: How can I generate full 1,200+ word articles?**  
+Open ⚙️ Settings, paste your free Google Gemini API key, and select Long Format.
 
 ## Conclusion
-Bookmark this post, try one tip today, and check back for more helpful guides!`;
+Getting started with **${topic}** is simple when you follow the right steps. Bookmark this page, apply one tip today, and share it with someone who needs it!`;
         }
 
-        let title = topic, desc = "", imgKw = "", tags = niche, bodyMd = raw;
+        const kws = NICHE_FALLBACK_KEYWORDS[niche] || ["technology", "learning", "workspace"];
+        let title = topic, desc = "", tags = niche, bodyMd = raw;
+        let imgQ1 = kws[0], imgQ2 = kws[1] || kws[0], imgQ3 = kws[2] || kws[0];
+
         if (raw.includes("---")) {
           const parts = raw.split("---");
           bodyMd = parts.slice(1).join("---").trim();
           parts[0].split("\n").forEach(function (l) {
             if (l.startsWith("TITLE:")) title = l.replace("TITLE:", "").trim();
             if (l.startsWith("DESC:")) desc = l.replace("DESC:", "").trim();
-            if (l.startsWith("IMG:")) imgKw = l.replace("IMG:", "").trim();
+            if (l.startsWith("IMG1:")) imgQ1 = l.replace("IMG1:", "").trim();
+            if (l.startsWith("IMG2:")) imgQ2 = l.replace("IMG2:", "").trim();
+            if (l.startsWith("IMG3:")) imgQ3 = l.replace("IMG3:", "").trim();
             if (l.startsWith("TAGS:")) tags = l.replace("TAGS:", "").trim();
           });
         }
@@ -1112,16 +1195,16 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
         state.seoDesc = desc;
         el.searchDescPreview.textContent = desc ? "Search Description: " + desc : "";
         el.articleEditor.innerHTML = mdToHtml(bodyMd);
-
         el.editorSection.classList.remove("hidden");
 
-        await fetchLegalImages(imgKw, niche, true);
+        // Fetch topic-specific photos for each of the 3 positions & place properly!
+        await populateAndPlaceAllImages([imgQ1, imgQ2, imgQ3], niche);
         if (!el.bannerBox.classList.contains("hidden")) drawCustomBanner();
         updateWordCount();
-        el.rawHtmlBox.value = buildFullPostHtml();
-        showToast("Blog + multiple copyright-free images ready!");
+        el.rawHtmlBox.value = el.articleEditor.innerHTML;
+        showToast("Blog + topic photos placed cleanly!");
       } catch (err) {
-        showBoxMessage(el.step2Error, "❌ <strong>AI Error:</strong> " + escapeHtml(err.message) + "<br/><small>Click ⚙️ Settings &rarr; '🧪 Test AI Key & Auto-Fix Model' to check your key.</small>", true);
+        showBoxMessage(el.step2Error, "❌ <strong>AI Error:</strong> " + escapeHtml(err.message), true);
       } finally {
         el.generateBtn.disabled = false;
         el.generateBtn.textContent = "✨ Write Unique Blog";
@@ -1157,49 +1240,26 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
       return html;
     }
 
-    function createFigureNode(img, altText) {
-      const fig = document.createElement("figure");
-      fig.style.textAlign = "center";
-      fig.style.margin = "18px 0";
-      fig.innerHTML = `<img src="${escapeHtml(img.url)}" alt="${escapeHtml(altText)}" style="max-width:100%; height:auto; border-radius:8px;" /><figcaption style="font-size:12px; color:#666666; margin-top:4px;">Image: ${escapeHtml(img.credit)} (${escapeHtml(img.license)})</figcaption>`;
-      return fig;
-    }
+    // ---------------- TOPIC-MATCHED PHOTO ENGINE ----------------
 
-    function autoDistributeSectionImages() {
-      const targetTotal = parseInt(el.imageCount.value, 10) || 3;
-      if (targetTotal <= 1 || state.images.length < 2) return;
-
-      const headings = el.articleEditor.querySelectorAll("h2");
-      if (state.images[1] && headings.length >= 2) {
-        const idx2 = headings.length >= 3 ? 2 : 1;
-        const fig2 = createFigureNode(state.images[1], headings[idx2].textContent || el.postTitleInput.value);
-        headings[idx2].parentNode.insertBefore(fig2, headings[idx2]);
-      }
-
-      if (targetTotal >= 3 && state.images[2] && headings.length >= 4) {
-        const idx3 = headings.length - 1;
-        const fig3 = createFigureNode(state.images[2], headings[idx3].textContent || el.postTitleInput.value);
-        headings[idx3].parentNode.insertBefore(fig3, headings[idx3]);
-      } else if (targetTotal >= 3 && state.images[2] && headings.length === 3) {
-        const fig3 = createFigureNode(state.images[2], el.postTitleInput.value);
-        el.articleEditor.appendChild(fig3);
-      }
-    }
-
-    function insertCurrentImageIntoArticle() {
-      if (!state.images.length) { showToast("No photo loaded yet!"); return; }
-      const img = state.images[state.imgIndex];
-      const fig = createFigureNode(img, el.postTitleInput.value);
-      el.articleEditor.appendChild(fig);
-      updateWordCount();
-      el.rawHtmlBox.value = buildFullPostHtml();
-      showToast("Extra photo added to your article!");
+    async function searchPixabay(query, niche) {
+      if (!state.pixabayKey) return [];
+      try {
+        const imgType = (niche === "New Trending Anime") ? "illustration" : "photo";
+        const url = "https://pixabay.com/api/?key=" + encodeURIComponent(state.pixabayKey) +
+          "&q=" + encodeURIComponent(query) + "&image_type=" + imgType + "&orientation=horizontal&safesearch=true&per_page=8";
+        const res = await fetch(url);
+        const d = await res.json();
+        return (d.hits || []).map(function (h) {
+          return { url: h.webformatURL, credit: h.user || "Pixabay", license: "Pixabay Free Commercial" };
+        });
+      } catch (e) { return []; }
     }
 
     async function searchPexels(query) {
       if (!state.pexelsKey) return [];
       try {
-        const res = await fetch("https://api.pexels.com/v1/search?query=" + encodeURIComponent(query) + "&per_page=6&orientation=landscape", {
+        const res = await fetch("https://api.pexels.com/v1/search?query=" + encodeURIComponent(query) + "&per_page=8&orientation=landscape", {
           headers: { "Authorization": state.pexelsKey }
         });
         const d = await res.json();
@@ -1211,7 +1271,8 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
 
     async function searchOpenverse(query) {
       try {
-        const url = "https://api.openverse.org/v1/images/?q=" + encodeURIComponent(query) + "&license_type=commercial&extension=jpg,png&page_size=8";
+        const url = "https://api.openverse.org/v1/images/?q=" + encodeURIComponent(query) +
+          "&license_type=commercial&extension=jpg,png&aspect_ratio=wide&size=medium,large&mature=false&page_size=8";
         const res = await fetch(url);
         if (!res.ok) return [];
         const data = await res.json();
@@ -1220,7 +1281,7 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
           .map(function (r) {
             return {
               url: r.thumbnail || r.url,
-              credit: (r.creator || "Creator").slice(0, 28),
+              credit: (r.creator || "Creator").slice(0, 26),
               license: (r.license ? "CC " + r.license.toUpperCase() : "Openverse Commercial")
             };
           });
@@ -1229,66 +1290,155 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
 
     async function searchWikimedia(query) {
       try {
-        const url = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=" + encodeURIComponent(query) + "&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&format=json&origin=*";
+        const url = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=" +
+          encodeURIComponent(query + " filetype:bitmap") + "&gsrlimit=12&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=800&format=json&origin=*";
         const res = await fetch(url);
         const data = await res.json();
         const pages = (data.query && data.query.pages) ? Object.values(data.query.pages) : [];
         const out = [];
         pages.forEach(function (p) {
           const info = p.imageinfo && p.imageinfo[0];
-          if (info && info.thumburl && /\.(jpg|jpeg|png|webp)$/i.test(info.url)) {
-            const lic = (info.extmetadata && info.extmetadata.LicenseShortName) ? info.extmetadata.LicenseShortName.value : "CC / Wikimedia";
-            if (!/non-free|fair use|copyrighted/i.test(lic)) {
-              out.push({ url: info.thumburl, credit: p.title.replace("File:", "").slice(0, 28), license: lic });
-            }
-          }
+          if (!info || !info.thumburl) return;
+          if (!/\.(jpg|jpeg|png|webp)$/i.test(info.url)) return;
+          // Only accept clear landscape photographs (skip tiny icons & vertical scans)
+          if (info.width && info.height && (info.width < 600 || info.height < 320 || info.width < info.height)) return;
+          const lic = (info.extmetadata && info.extmetadata.LicenseShortName) ? info.extmetadata.LicenseShortName.value : "CC / Wikimedia";
+          if (/non-free|fair use|copyrighted/i.test(lic)) return;
+          out.push({ url: info.thumburl, credit: p.title.replace("File:", "").replace(/\.[^/.]+$/, "").slice(0, 26), license: lic });
         });
         return out;
       } catch (e) { return []; }
     }
 
-    async function fetchLegalImages(rawQueryString, niche, shouldAutoInsert) {
-      state.images = [];
-      state.imgIndex = 0;
-      el.imgPreviewWrap.innerHTML = "<span style='font-size:12px; color:#64748b;'>Finding multiple safe photos...</span>";
-
-      const fallbacks = NICHE_FALLBACK_KEYWORDS[niche] || ["technology", "education"];
-      const queryParts = String(rawQueryString || "").split(",").map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 2; });
-      const searchQueue = [];
-      queryParts.forEach(function (q) { if (searchQueue.indexOf(q) === -1) searchQueue.push(q); });
-      fallbacks.forEach(function (k) { if (searchQueue.indexOf(k) === -1) searchQueue.push(k); });
-
-      const seenUrls = {};
-      for (let i = 0; i < searchQueue.length; i++) {
-        if (state.images.length >= 6) break;
-        const q = searchQueue[i];
-        let found = await searchPexels(q);
-        if (found.length < 2) found = found.concat(await searchOpenverse(q));
-        if (found.length < 2) found = found.concat(await searchWikimedia(q));
-
-        found.forEach(function (item) {
-          if (!seenUrls[item.url]) {
-            seenUrls[item.url] = true;
-            state.images.push(item);
-          }
-        });
-      }
-
-      if (shouldAutoInsert) autoDistributeSectionImages();
-      renderCurrentImage();
+    async function searchSingleSlotPhotos(query, niche) {
+      let results = [];
+      results = results.concat(await searchPixabay(query, niche));
+      if (results.length < 3) results = results.concat(await searchPexels(query));
+      if (results.length < 3) results = results.concat(await searchOpenverse(query));
+      if (results.length < 3) results = results.concat(await searchWikimedia(query));
+      return results;
     }
 
-    function renderCurrentImage() {
-      if (!state.images.length) {
-        el.imgPreviewWrap.innerHTML = "<span style='font-size:12px; color:#64748b; padding:10px; text-align:center;'>Click 🎨 Banner for a 100% unique image!</span>";
-        el.imgMeta.textContent = "Stock search busy. Use '🎨 Banner' or click '🔍 Search'.";
+    function createFigureNode(slotId, img, altText) {
+      const fig = document.createElement("figure");
+      fig.setAttribute("data-slot", String(slotId));
+      fig.style.textAlign = "center";
+      fig.style.margin = "18px 0";
+      fig.innerHTML = `<img src="${escapeHtml(img.url)}" alt="${escapeHtml(altText)}" style="max-width:100%; height:auto; border-radius:8px;" /><figcaption style="font-size:12px; color:#666666; margin-top:4px;">Photo: ${escapeHtml(img.credit)} (${escapeHtml(img.license)})</figcaption>`;
+      return fig;
+    }
+
+    function insertAfterNode(newNode, referenceNode) {
+      if (referenceNode && referenceNode.parentNode) {
+        referenceNode.parentNode.insertBefore(newNode, referenceNode.nextSibling);
+      }
+    }
+
+    async function populateAndPlaceAllImages(queries, niche) {
+      const wantedCount = parseInt(el.imageCount.value, 10) || 3;
+      const fallbacks = NICHE_FALLBACK_KEYWORDS[niche] || ["technology", "learning", "workspace"];
+      el.imgPreviewWrap.innerHTML = "<span style='font-size:12px; color:#64748b;'>Finding topic photos...</span>";
+
+      state.slotImages = [[], [], []];
+      state.slotIndex = [0, 0, 0];
+      const usedUrls = {};
+
+      for (let s = 0; s < wantedCount; s++) {
+        let found = await searchSingleSlotPhotos(queries[s] || fallbacks[s], niche);
+        if (!found.length && fallbacks[s]) {
+          found = await searchSingleSlotPhotos(fallbacks[s], niche);
+        }
+        // Filter out already-used URLs from previous slots so every image is unique
+        const unique = found.filter(function (item) {
+          if (usedUrls[item.url]) return false;
+          return true;
+        });
+        state.slotImages[s] = unique.length ? unique : found;
+        if (state.slotImages[s].length) {
+          usedUrls[state.slotImages[s][0].url] = true;
+        }
+      }
+
+      // PROPER PLACEMENT INSIDE THE ARTICLE:
+      // Slot 0: Top of article
+      if (state.slotImages[0].length) {
+        const fig0 = createFigureNode(0, state.slotImages[0][0], el.postTitleInput.value);
+        el.articleEditor.insertBefore(fig0, el.articleEditor.firstChild);
+      }
+
+      const h2s = el.articleEditor.querySelectorAll("h2");
+      const ps = el.articleEditor.querySelectorAll("p");
+
+      // Slot 1: Right after Section 2 heading + its first paragraph (so image matches that section!)
+      if (wantedCount >= 2 && state.slotImages[1].length) {
+        const fig1 = createFigureNode(1, state.slotImages[1][0], (h2s[1] ? h2s[1].textContent : el.postTitleInput.value));
+        if (h2s.length >= 2) {
+          let anchor = h2s[1];
+          if (anchor.nextElementSibling && anchor.nextElementSibling.tagName === "P") {
+            anchor = anchor.nextElementSibling;
+          }
+          insertAfterNode(fig1, anchor);
+        } else if (ps.length >= 2) {
+          insertAfterNode(fig1, ps[1]);
+        } else {
+          el.articleEditor.appendChild(fig1);
+        }
+      }
+
+      // Slot 2: Right after Section 4 heading (or ~70% down) + its first paragraph
+      if (wantedCount >= 3 && state.slotImages[2].length) {
+        const targetH2 = h2s.length >= 4 ? h2s[3] : (h2s.length >= 3 ? h2s[2] : null);
+        const fig2 = createFigureNode(2, state.slotImages[2][0], (targetH2 ? targetH2.textContent : el.postTitleInput.value));
+        if (targetH2) {
+          let anchor = targetH2;
+          if (anchor.nextElementSibling && anchor.nextElementSibling.tagName === "P") {
+            anchor = anchor.nextElementSibling;
+          }
+          insertAfterNode(fig2, anchor);
+        } else if (ps.length >= 4) {
+          insertAfterNode(fig2, ps[ps.length - 2]);
+        } else {
+          el.articleEditor.appendChild(fig2);
+        }
+      }
+
+      // Reset active slot UI to Photo 1
+      state.activeSlot = 0;
+      document.querySelectorAll("[data-slot]").forEach(function (b, idx) {
+        b.classList.toggle("active-slot", idx === 0);
+      });
+      renderSlotPreview();
+    }
+
+    function updateSlotInEditor(slotId) {
+      const list = state.slotImages[slotId];
+      if (!list.length) return;
+      const img = list[state.slotIndex[slotId]];
+      const existingFig = el.articleEditor.querySelector(`figure[data-slot="${slotId}"]`);
+      const newFig = createFigureNode(slotId, img, el.postTitleInput.value);
+      if (existingFig && existingFig.parentNode) {
+        existingFig.parentNode.replaceChild(newFig, existingFig);
+      } else {
+        el.articleEditor.appendChild(newFig);
+      }
+      el.rawHtmlBox.value = el.articleEditor.innerHTML;
+    }
+
+    function renderSlotPreview() {
+      const s = state.activeSlot;
+      const list = state.slotImages[s];
+      if (!list || !list.length) {
+        el.imgPreviewWrap.innerHTML = "<span style='font-size:12px; color:#64748b; padding:10px; text-align:center;'>Click 🔍 Search Photo or 🎨 Banner!</span>";
+        el.imgMeta.textContent = "Photo " + (s + 1) + ": No photo loaded yet for this spot.";
         return;
       }
-      const img = state.images[state.imgIndex];
-      el.imgPreviewWrap.innerHTML = `<img src="${escapeHtml(img.url)}" alt="AdSense Safe Featured Photo" />`;
-      el.imgMeta.textContent = `Photo ${state.imgIndex + 1} of ${state.images.length} • ${img.license} (${img.credit})`;
-      el.rawHtmlBox.value = buildFullPostHtml();
+      const idx = state.slotIndex[s];
+      const img = list[idx];
+      el.imgPreviewWrap.innerHTML = `<img src="${escapeHtml(img.url)}" alt="Photo ${s + 1}" />`;
+      el.imgMeta.textContent = `Photo ${s + 1} (${idx + 1}/${list.length}) • ${img.license} (${img.credit})`;
     }
+
+    // ---------------- CUSTOM BANNER MAKER ----------------
 
     function drawCustomBanner() {
       const canvas = el.bannerCanvas;
@@ -1340,17 +1490,10 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
       link.download = "blog-featured-banner.png";
       link.href = el.bannerCanvas.toDataURL("image/png");
       link.click();
-      showToast("Banner PNG downloaded! Upload it in Blogger.");
+      showToast("Banner PNG downloaded!");
     }
 
-    function buildFullPostHtml() {
-      let imgBlock = "";
-      if (state.images.length) {
-        const img = state.images[state.imgIndex];
-        imgBlock = `<figure style="text-align:center; margin:14px 0;"><img src="${escapeHtml(img.url)}" alt="${escapeHtml(el.postTitleInput.value)}" style="max-width:100%; height:auto; border-radius:8px;"/><figcaption style="font-size:12px; color:#666;">Image: ${escapeHtml(img.credit)} (${escapeHtml(img.license)})</figcaption></figure>\n`;
-      }
-      return imgBlock + el.articleEditor.innerHTML;
-    }
+    // ---------------- COPY & BLOGGER PUBLISH ----------------
 
     function copyFullPost() {
       if (el.editorSection.classList.contains("hidden")) {
@@ -1358,7 +1501,7 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
         return;
       }
       el.publishError.classList.add("hidden");
-      const html = el.rawHtmlBox.classList.contains("hidden") ? buildFullPostHtml() : el.rawHtmlBox.value;
+      const html = el.articleEditor.innerHTML;
       const temp = document.createElement("div");
       temp.style.position = "fixed"; temp.style.left = "-9999px";
       temp.style.background = "#fff"; temp.style.color = "#000";
@@ -1371,7 +1514,7 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
       document.execCommand("copy");
       sel.removeAllRanges();
       document.body.removeChild(temp);
-      showToast("Full post + all images copied! Paste into Blogger.");
+      showToast("Full post + all placed photos copied!");
     }
 
     async function sendToBlogger() {
@@ -1388,7 +1531,7 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
       }
 
       const isDraft = el.publishTypeSelect.value === "draft";
-      const html = el.rawHtmlBox.classList.contains("hidden") ? buildFullPostHtml() : el.rawHtmlBox.value;
+      const html = el.articleEditor.innerHTML;
       const labels = el.postTagsInput.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
 
       el.postBloggerBtn.disabled = true;
@@ -1407,7 +1550,7 @@ Bookmark this post, try one tip today, and check back for more helpful guides!`;
         const data = await res.json();
         if (!res.ok) {
           if (res.status === 401) {
-            throw new Error("Your Blogger token expired (Google tokens only last 1 hour). Open ⚙️ Settings and get a fresh token from OAuth Playground.");
+            throw new Error("Your Blogger token expired (Google tokens expire after 1 hour). Open ⚙️ Settings and get a fresh token.");
           }
           throw new Error((data.error && data.error.message) || "Failed to send to Blogger");
         }
