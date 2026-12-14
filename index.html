@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Blog Studio</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f5f7fa;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* CLEAN HEADER */
+    .header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .logo-area h1 { font-size: 19px; font-weight: 700; color: #0f172a; }
+    .logo-area p { font-size: 12.5px; color: #64748b; }
+
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .status-dot {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .status-dot.connected { background: #dcfce7; color: #166534; }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    h2 { font-size: 17px; color: #0f172a; margin-bottom: 12px; }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 5px;
+      margin-top: 10px;
+    }
+
+    select, input[type="text"], input[type="password"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* BUTTONS */
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: #2563eb; color: #ffffff; }
+    .btn-blogger { background: #ea580c; color: #ffffff; }
+    .btn-success { background: #16a34a; color: #ffffff; }
+    .btn-light { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
+    .btn-full { width: 100%; margin-top: 10px; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+    /* LEFT SIDEBAR TRENDS */
+    .trends-box {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .trend-item {
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .trend-item:hover {
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+    .trend-item.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .trend-item h4 { font-size: 13.5px; color: #0f172a; margin-bottom: 4px; }
+    .trend-item span { font-size: 11px; color: #64748b; }
+
+    /* RIGHT MAIN WORKSPACE */
+    .studio-stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .topic-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .topic-bar input { flex: 1; min-width: 240px; }
+
+    /* IMAGE PICKER CARD */
+    .image-box {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .image-preview-wrap {
+      width: 240px;
+      height: 145px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .image-preview-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .image-controls { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 8px; }
+    .image-meta { font-size: 12px; color: #475569; }
+
+    /* PAPER EDITOR */
+    .paper-editor {
+      min-height: 340px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding: 22px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 15.5px;
+      line-height: 1.75;
+      outline: none;
+    }
+    .paper-editor:focus { border-color: #2563eb; }
+    .paper-editor h2 { margin-top: 18px; margin-bottom: 8px; font-size: 19px; color: #0f172a; }
+    .paper-editor h3 { margin-top: 14px; margin-bottom: 6px; font-size: 16px; color: #1e293b; }
+    .paper-editor p { margin-bottom: 12px; }
+    .paper-editor ul, .paper-editor ol { margin-left: 22px; margin-bottom: 12px; }
+    .paper-editor pre {
+      background: #0f172a; color: #f8fafc; padding: 12px; border-radius: 8px;
+      overflow-x: auto; margin: 12px 0; font-size: 13px;
+    }
+
+    .info-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .publish-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .publish-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .result-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 13.5px;
+    }
+    .result-banner a { color: #15803d; font-weight: 700; }
+
+    /* MODAL */
+    .modal {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 100; padding: 14px;
+    }
+    .modal-box {
+      background: #ffffff;
+      width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+      border-radius: 14px; padding: 22px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; margin-bottom: 12px;
+    }
+    .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: #64748b; }
+
+    .section-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px;
+      background: #0f172a; color: #ffffff;
+      padding: 11px 18px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; z-index: 200;
+    }
+
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CLEAN HEADER -->
+  <header class="header">
+    <div class="logo-area">
+      <h1>📝 Daily Blog Studio</h1>
+      <p>Simple 3-Step Tool: Pick Trend &rarr; Generate Unique Post + Legal Image &rarr; Post to Blogger</p>
+    </div>
+    <div class="header-right">
+      <span id="aiBadge" class="status-dot">AI: Demo Mode</span>
+      <span id="bloggerBadge" class="status-dot">Blogger: Not Connected</span>
+      <button id="openSettingsBtn" class="btn btn-light btn-sm">⚙️ Settings (AI &amp; Blogger)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- STEP 1: LEFT SIDEBAR -->
+    <section class="card">
+      <span class="step-badge">Step 1</span>
+      <h2>Choose Category &amp; Trend</h2>
+
+      <label for="nicheSelect">Category</label>
+      <select id="nicheSelect">
+        <option value="Technology and Coding">💻 Technology and Coding</option>
+        <option value="Education">🎓 Education</option>
+        <option value="Agriculture">🌾 Agriculture</option>
+        <option value="Personal Finance Education">💰 Personal Finance Education</option>
+        <option value="AI Tools and Tutorials">🤖 AI Tools and Tutorials</option>
+        <option value="New Trending Anime">🎌 New Trending Anime</option>
+      </select>
+
+      <label for="regionSelect">Country / Audience</label>
+      <select id="regionSelect">
+        <option value="IN">India</option>
+        <option value="US">Global (USA / Worldwide)</option>
+      </select>
+
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button id="loadTrendsBtn" class="btn btn-light btn-sm" style="flex:1;">🔄 Refresh Trends</button>
+        <button id="moreIdeasBtn" class="btn btn-primary btn-sm" style="flex:1;">✨ New Ideas</button>
+      </div>
+
+      <div id="trendsBox" class="trends-box">
+        <p style="font-size:13px; color:#64748b;">Loading today's trends...</p>
+      </div>
+    </section>
+
+    <!-- STEP 2 & 3: RIGHT WORKSPACE -->
+    <div class="studio-stack">
+      <!-- STEP 2 -->
+      <section class="card">
+        <span class="step-badge">Step 2</span>
+        <h2>Generate Your Unique Blog &amp; Legal Image</h2>
+
+        <label for="topicInput">Your Blog Topic (Click any trend on the left or type your own):</label>
+        <div class="topic-bar">
+          <input type="text" id="topicInput" placeholder="Select a topic from the left..." />
+          <button id="generateBtn" class="btn btn-primary">✨ Write Unique Blog</button>
+        </div>
+        <input type="hidden" id="contextInput" value="" />
+
+        <div id="editorSection" class="hidden" style="margin-top: 18px;">
+          <!-- LEGAL IMAGE PICKER -->
+          <div class="image-box">
+            <div class="image-preview-wrap" id="imgPreviewWrap">
+              <span style="font-size:12px; color:#64748b;">Searching legal image...</span>
+            </div>
+            <div class="image-controls">
+              <div style="font-weight:700; font-size:13.5px;">🖼️ Free Copyright-Safe Image</div>
+              <div id="imgMeta" class="image-meta">Checking free Wikimedia / Pexels photos...</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="prevImgBtn" class="btn btn-light btn-sm">◀ Prev</button>
+                <button id="nextImgBtn" class="btn btn-light btn-sm">Next ▶</button>
+                <button id="searchCustomImgBtn" class="btn btn-light btn-sm">🔍 Search Different</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TITLE & TAGS -->
+          <div style="display:grid; grid-template-columns: 2fr 1fr; gap:10px; margin-bottom:12px;">
+            <div>
+              <label for="postTitleInput">Blog Title (You can edit)</label>
+              <input type="text" id="postTitleInput" />
+            </div>
+            <div>
+              <label for="postTagsInput">Labels / Tags</label>
+              <input type="text" id="postTagsInput" />
+            </div>
+          </div>
+
+          <!-- ARTICLE EDITOR -->
+          <div class="info-bar">
+            <span>✏️ <strong>Click inside the article below to edit</strong> (add 2 lines of your own words before posting!)</span>
+            <span id="wordCountBadge">0 words</span>
+          </div>
+
+          <div id="articleEditor" class="paper-editor" contenteditable="true"></div>
+
+          <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+            <button id="toggleHtmlBtn" class="btn btn-light btn-sm">Show / Edit Raw HTML</button>
+            <span id="searchDescPreview" style="font-size:12px; color:#64748b;"></span>
+          </div>
+          <textarea id="rawHtmlBox" class="hidden" rows="8" style="margin-top:8px; font-family:Consolas, monospace; font-size:12px;"></textarea>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section id="publishCard" class="card hidden">
+        <span class="step-badge">Step 3</span>
+        <h2>Send to Your Blogger Blog</h2>
+        <p style="font-size:13.5px; color:#475569;">
+          Save as a <strong>Draft</strong> first so you can quickly preview it inside Blogger, then hit Publish!
+        </p>
+
+        <div class="publish-row">
+          <div style="width: 210px;">
+            <select id="publishTypeSelect">
+              <option value="draft">Save as Draft (Recommended)</option>
+              <option value="live">Publish Live Immediately</option>
+            </select>
+          </div>
+          <div class="publish-btns">
+            <button id="copyPostBtn" class="btn btn-success">📋 Copy Full Post</button>
+            <button id="postBloggerBtn" class="btn btn-blogger">🟠 Send to Blogger</button>
+          </div>
+        </div>
+
+        <div id="publishResult" class="result-banner hidden"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- CLEAN SETTINGS MODAL -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>⚙️ Settings (Saved Only in Your Browser)</h3>
+        <button id="closeSettingsBtn" class="close-btn">&times;</button>
+      </div>
+
+      <div class="section-box">
+        <strong>1. Free AI Writer Key</strong>
+        <p style="font-size:12px; color:#64748b; margin-top:2px;">
+          Get a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (leave blank for Demo Mode).
+        </p>
+        <label for="aiProviderSelect">Provider</label>
+        <select id="aiProviderSelect">
+          <option value="gemini">Google Gemini (Free)</option>
+          <option value="groq">Groq Cloud (Free &amp; Fast)</option>
+        </select>
+        <label for="aiKeyInput">API Key</label>
+        <input type="password" id="aiKeyInput" placeholder="Paste Gemini or Groq key..." />
+        <label for="pexelsKeyInput">Pexels Image Key (Optional — Free HD Photos)</label>
+        <input type="password" id="pexelsKeyInput" placeholder="Optional (Wikimedia free photos work without a key)" />
+      </div>
+
+      <div class="section-box">
+        <strong>2. Connect Blogger Account</strong>
+        <p style="font-size:12px; color:#64748b; margin-top:4px;">
+          Open <a href="https://developers.google.com/oauthplayground" target="_blank" rel="noopener">Google OAuth Playground</a> &rarr;
+          Enter scope: <code>https://www.googleapis.com/auth/blogger</code> &rarr; Authorize &amp; Exchange for Access Token:
+        </p>
+        <label for="bloggerTokenInput">Blogger Access Token</label>
+        <input type="password" id="bloggerTokenInput" placeholder="Paste ya29... access token" />
+        <button id="fetchBlogsBtn" class="btn btn-light btn-sm" style="margin-top:8px;">🔍 Find My Blogger Blog</button>
+
+        <label for="blogSelect">Select Your Blog</label>
+        <select id="blogSelect">
+          <option value="">-- Click Find My Blogger Blog above --</option>
+        </select>
+
+        <label for="blogIdInput">Or Paste Blog ID Manually</label>
+        <input type="text" id="blogIdInput" placeholder="e.g. 58291048291038472" />
+      </div>
+
+      <button id="saveSettingsBtn" class="btn btn-primary btn-full">💾 Save Settings</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const state = {
+      provider: localStorage.getItem("dbs_provider") || "gemini",
+      aiKey: localStorage.getItem("dbs_ai_key") || "",
+      pexelsKey: localStorage.getItem("dbs_pexels_key") || "",
+      bloggerToken: localStorage.getItem("dbs_blogger_token") || "",
+      blogId: localStorage.getItem("dbs_blog_id") || "",
+      blogName: localStorage.getItem("dbs_blog_name") || "",
+      trends: [],
+      images: [],
+      imgIndex: 0,
+      seoDesc: ""
+    };
+
+    const el = {
+      niche: document.getElementById("nicheSelect"),
+      region: document.getElementById("regionSelect"),
+      loadTrendsBtn: document.getElementById("loadTrendsBtn"),
+      moreIdeasBtn: document.getElementById("moreIdeasBtn"),
+      trendsBox: document.getElementById("trendsBox"),
+      topicInput: document.getElementById("topicInput"),
+      contextInput: document.getElementById("contextInput"),
+      generateBtn: document.getElementById("generateBtn"),
+      editorSection: document.getElementById("editorSection"),
+      publishCard: document.getElementById("publishCard"),
+      imgPreviewWrap: document.getElementById("imgPreviewWrap"),
+      imgMeta: document.getElementById("imgMeta"),
+      prevImgBtn: document.getElementById("prevImgBtn"),
+      nextImgBtn: document.getElementById("nextImgBtn"),
+      searchCustomImgBtn: document.getElementById("searchCustomImgBtn"),
+      postTitleInput: document.getElementById("postTitleInput"),
+      postTagsInput: document.getElementById("postTagsInput"),
+      articleEditor: document.getElementById("articleEditor"),
+      wordCountBadge: document.getElementById("wordCountBadge"),
+      toggleHtmlBtn: document.getElementById("toggleHtmlBtn"),
+      rawHtmlBox: document.getElementById("rawHtmlBox"),
+      searchDescPreview: document.getElementById("searchDescPreview"),
+      publishTypeSelect: document.getElementById("publishTypeSelect"),
+      copyPostBtn: document.getElementById("copyPostBtn"),
+      postBloggerBtn: document.getElementById("postBloggerBtn"),
+      publishResult: document.getElementById("publishResult"),
+      aiBadge: document.getElementById("aiBadge"),
+      bloggerBadge: document.getElementById("bloggerBadge"),
+      openSettingsBtn: document.getElementById("openSettingsBtn"),
+      settingsModal: document.getElementById("settingsModal"),
+      closeSettingsBtn: document.getElementById("closeSettingsBtn"),
+      aiProviderSelect: document.getElementById("aiProviderSelect"),
+      aiKeyInput: document.getElementById("aiKeyInput"),
+      pexelsKeyInput: document.getElementById("pexelsKeyInput"),
+      bloggerTokenInput: document.getElementById("bloggerTokenInput"),
+      fetchBlogsBtn: document.getElementById("fetchBlogsBtn"),
+      blogSelect: document.getElementById("blogSelect"),
+      blogIdInput: document.getElementById("blogIdInput"),
+      saveSettingsBtn: document.getElementById("saveSettingsBtn"),
+      toast: document.getElementById("toast")
+    };
+
+    function init() {
+      updateStatusBadges();
+      el.loadTrendsBtn.addEventListener("click", loadTrends);
+      el.niche.addEventListener("change", loadTrends);
+      el.region.addEventListener("change", loadTrends);
+      el.moreIdeasBtn.addEventListener("click", generateMoreIdeas);
+      el.generateBtn.addEventListener("click", generateBlog);
+
+      el.prevImgBtn.addEventListener("click", function () {
+        if (state.images.length) {
+          state.imgIndex = (state.imgIndex - 1 + state.images.length) % state.images.length;
+          renderCurrentImage();
+        }
+      });
+      el.nextImgBtn.addEventListener("click", function () {
+        if (state.images.length) {
+          state.imgIndex = (state.imgIndex + 1) % state.images.length;
+          renderCurrentImage();
+        }
+      });
+      el.searchCustomImgBtn.addEventListener("click", function () {
+        const q = prompt("Type 1-2 words for legal photo search (e.g., farming, coding, money):");
+        if (q && q.trim()) fetchLegalImages(q.trim());
+      });
+
+      el.articleEditor.addEventListener("input", function () {
+        updateWordCount();
+        el.rawHtmlBox.value = buildFullPostHtml();
+      });
+
+      el.toggleHtmlBtn.addEventListener("click", function () {
+        el.rawHtmlBox.classList.toggle("hidden");
+        el.rawHtmlBox.value = buildFullPostHtml();
+      });
+
+      el.copyPostBtn.addEventListener("click", copyFullPost);
+      el.postBloggerBtn.addEventListener("click", sendToBlogger);
+
+      setupSettings();
+      loadTrends();
+    }
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.remove("hidden");
+      setTimeout(function () { el.toast.classList.add("hidden"); }, 3400);
+    }
+
+    function updateStatusBadges() {
+      if (state.aiKey) {
+        el.aiBadge.textContent = "AI: Connected (" + state.provider.toUpperCase() + ")";
+        el.aiBadge.classList.add("connected");
+      } else {
+        el.aiBadge.textContent = "AI: Demo Mode";
+        el.aiBadge.classList.remove("connected");
+      }
+
+      if (state.bloggerToken && state.blogId) {
+        el.bloggerBadge.textContent = "Blogger: " + (state.blogName || state.blogId);
+        el.bloggerBadge.classList.add("connected");
+      } else {
+        el.bloggerBadge.textContent = "Blogger: Not Connected";
+        el.bloggerBadge.classList.remove("connected");
+      }
+    }
+
+    function updateWordCount() {
+      const text = (el.articleEditor.innerText || "").trim();
+      const count = text ? text.split(/\s+/).length : 0;
+      el.wordCountBadge.textContent = count + " words" + (count >= 750 ? " ✅" : "");
+    }
+
+    // ---------------- SETTINGS ----------------
+
+    function setupSettings() {
+      el.openSettingsBtn.addEventListener("click", function () {
+        el.aiProviderSelect.value = state.provider;
+        el.aiKeyInput.value = state.aiKey;
+        el.pexelsKeyInput.value = state.pexelsKey;
+        el.bloggerTokenInput.value = state.bloggerToken;
+        el.blogIdInput.value = state.blogId;
+        el.settingsModal.classList.remove("hidden");
+      });
+
+      el.closeSettingsBtn.addEventListener("click", function () {
+        el.settingsModal.classList.add("hidden");
+      });
+
+      el.fetchBlogsBtn.addEventListener("click", async function () {
+        const token = el.bloggerTokenInput.value.trim();
+        if (!token) { showToast("Paste your Blogger Access Token first."); return; }
+        try {
+          el.fetchBlogsBtn.textContent = "Checking...";
+          const res = await fetch("https://www.googleapis.com/blogger/v3/users/self/blogs", {
+            headers: { "Authorization": "Bearer " + token }
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error((data.error && data.error.message) || "Invalid token");
+          el.blogSelect.innerHTML = "";
+          (data.items || []).forEach(function (b) {
+            const opt = document.createElement("option");
+            opt.value = b.id;
+            opt.textContent = b.name;
+            el.blogSelect.appendChild(opt);
+          });
+          if (data.items && data.items[0]) {
+            el.blogIdInput.value = data.items[0].id;
+            showToast("Connected! Found: " + data.items[0].name);
+          } else {
+            showToast("No Blogger blog found on this account.");
+          }
+        } catch (err) {
+          showToast("Error: " + err.message);
+        } finally {
+          el.fetchBlogsBtn.textContent = "🔍 Find My Blogger Blog";
+        }
+      });
+
+      el.blogSelect.addEventListener("change", function () {
+        if (el.blogSelect.value) el.blogIdInput.value = el.blogSelect.value;
+      });
+
+      el.saveSettingsBtn.addEventListener("click", function () {
+        state.provider = el.aiProviderSelect.value;
+        state.aiKey = el.aiKeyInput.value.trim();
+        state.pexelsKey = el.pexelsKeyInput.value.trim();
+        state.bloggerToken = el.bloggerTokenInput.value.trim();
+        state.blogId = el.blogIdInput.value.trim();
+        const opt = el.blogSelect.options[el.blogSelect.selectedIndex];
+        state.blogName = (opt && opt.value) ? opt.text : state.blogId;
+
+        localStorage.setItem("dbs_provider", state.provider);
+        localStorage.setItem("dbs_ai_key", state.aiKey);
+        localStorage.setItem("dbs_pexels_key", state.pexelsKey);
+        localStorage.setItem("dbs_blogger_token", state.bloggerToken);
+        localStorage.setItem("dbs_blog_id", state.blogId);
+        localStorage.setItem("dbs_blog_name", state.blogName);
+
+        updateStatusBadges();
+        el.settingsModal.classList.add("hidden");
+        showToast("Settings saved!");
+      });
+    }
+
+    // ---------------- LIVE TRENDS ----------------
+
+    function stripHtml(html) {
+      const d = document.createElement("div");
+      d.innerHTML = html || "";
+      return (d.textContent || "").replace(/\s+/g, " ").trim();
+    }
+
+    async function loadTrends() {
+      const niche = el.niche.value;
+      const region = el.region.value;
+      el.trendsBox.innerHTML = "<p style='font-size:13px; color:#64748b;'>Fetching today's trends...</p>";
+
+      let items = [];
+      try {
+        if (niche === "New Trending Anime") {
+          const q = `query { Page(page:1, perPage:8) { media(type:ANIME, sort:TRENDING_DESC) { title{romaji english} genres averageScore description(asHtml:false) } } }`;
+          const res = await fetch("https://graphql.anilist.co", {
+            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: q })
+          });
+          const data = await res.json();
+          items = data.data.Page.media.map(function (m) {
+            const name = m.title.english || m.title.romaji;
+            return {
+              title: name + " — Story, Review & Official Streaming Guide",
+              source: "AniList Live",
+              summary: "Genres: " + (m.genres || []).slice(0, 3).join(", ") + " | Score: " + (m.averageScore || "N/A") + "%"
+            };
+          });
+        } else if (niche === "Technology and Coding" || niche === "AI Tools and Tutorials") {
+          const tag = niche.includes("AI") ? "ai" : "programming";
+          const res = await fetch("https://dev.to/api/articles?tag=" + tag + "&top=1&per_page=8");
+          const data = await res.json();
+          items = data.map(function (a) {
+            return { title: a.title, source: "Dev.to Live", summary: (a.description || "").slice(0, 120) };
+          });
+        } else {
+          const qMap = {
+            "Education": "education students scholarships edtech",
+            "Agriculture": "agriculture farming agritech crops",
+            "Personal Finance Education": "personal finance saving budgeting investing"
+          };
+          const lang = region === "IN" ? "en-IN" : "en-US";
+          const rss = "https://news.google.com/rss/search?q=" + encodeURIComponent(qMap[niche]) + "&hl=" + lang + "&gl=" + region + "&ceid=" + region + ":en";
+          const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss));
+          const data = await res.json();
+          if (data.status === "ok" && data.items) {
+            items = data.items.slice(0, 8).map(function (i) {
+              return { title: i.title.split(" - ")[0], source: "Google News", summary: stripHtml(i.description).slice(0, 120) };
+            });
+          }
+        }
+      } catch (e) {}
+
+      if (!items.length) {
+        items = [
+          { title: "Complete Beginner Guide to " + niche + " in 2026", source: "Starter Topic", summary: "Helpful step-by-step introduction." },
+          { title: "5 Common Mistakes to Avoid in " + niche, source: "Starter Topic", summary: "Practical advice for beginners." },
+          { title: "Best Free Resources & Tools for " + niche, source: "Starter Topic", summary: "Save time and learn smarter." }
+        ];
+      }
+
+      state.trends = items;
+      renderTrends(items);
+    }
+
+    function renderTrends(items) {
+      el.trendsBox.innerHTML = "";
+      items.forEach(function (item) {
+        const div = document.createElement("div");
+        div.className = "trend-item";
+        div.innerHTML = `<h4>${escapeHtml(item.title)}</h4><span>${escapeHtml(item.source)}</span>`;
+        div.addEventListener("click", function () {
+          document.querySelectorAll(".trend-item").forEach(function (x) { x.classList.remove("selected"); });
+          div.classList.add("selected");
+          el.topicInput.value = item.title;
+          el.contextInput.value = item.summary || "";
+        });
+        el.trendsBox.appendChild(div);
+      });
+    }
+
+    async function generateMoreIdeas() {
+      const niche = el.niche.value;
+      const regionLabel = el.region.value === "IN" ? "India" : "Global";
+      if (!state.aiKey) {
+        renderTrends([
+          { title: "How Beginners Can Start With " + niche + " Today (" + regionLabel + ")", source: "Fresh Idea", summary: "" },
+          { title: "Top 7 Tips to Master " + niche + " Fast", source: "Fresh Idea", summary: "" },
+          { title: "Why Everyone Is Talking About " + niche + " in 2026", source: "Fresh Idea", summary: "" },
+          { title: "Free Step-by-Step Guide to " + niche, source: "Fresh Idea", summary: "" }
+        ]);
+        showToast("Generated fresh topic ideas!");
+        return;
+      }
+
+      el.moreIdeasBtn.disabled = true;
+      el.moreIdeasBtn.textContent = "Thinking...";
+      try {
+        const text = await callAI(`Give 6 unique, legal, high-traffic blog post titles for "${niche}" (${regionLabel}). No piracy or illegal topics. Return ONLY a numbered list.`);
+        const items = text.split("\n").map(function (l) {
+          return l.replace(/^\d+[\.\)\-\s]+/, "").trim();
+        }).filter(function (l) { return l.length > 6; }).slice(0, 6).map(function (t) {
+          return { title: t, source: "AI Fresh Idea", summary: "" };
+        });
+        renderTrends(items);
+      } catch (err) {
+        showToast("Error: " + err.message);
+      } finally {
+        el.moreIdeasBtn.disabled = false;
+        el.moreIdeasBtn.textContent = "✨ New Ideas";
+      }
+    }
+
+    // ---------------- BLOG GENERATOR ----------------
+
+    async function callAI(prompt) {
+      if (state.provider === "gemini") {
+        const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(state.aiKey);
+        const res = await fetch(url, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.75 } })
+        });
+        const data = await res.json();
+        if (!data.candidates) throw new Error((data.error && data.error.message) || "Gemini Error");
+        return data.candidates[0].content.parts[0].text;
+      } else {
+        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.aiKey },
+          body: JSON.stringify({ model: "llama-3.3-70b-versatile", messages: [{ role: "user", content: prompt }], temperature: 0.75 })
+        });
+        const data = await res.json();
+        if (!data.choices) throw new Error((data.error && data.error.message) || "Groq Error");
+        return data.choices[0].message.content;
+      }
+    }
+
+    async function generateBlog() {
+      const topic = el.topicInput.value.trim();
+      if (!topic) { showToast("Pick a topic on the left or type one first!"); return; }
+
+      const niche = el.niche.value;
+      const regionLabel = el.region.value === "IN" ? "India" : "Global";
+      el.generateBtn.disabled = true;
+      el.generateBtn.textContent = "⏳ Writing...";
+      el.publishResult.classList.add("hidden");
+
+      try {
+        let raw = "";
+        if (state.aiKey) {
+          const prompt = `Write a 100% original, friendly, ~1000-word blog post in clean Markdown.
+Topic: ${topic}
+Category: ${niche}
+Audience: ${regionLabel}
+Rules:
+- Never copy sentences from any site. Write naturally like a helpful human.
+- Strictly legal and safe (for Anime, only mention official platforms like Crunchyroll, Netflix, Muse Asia, Ani-One).
+- For Personal Finance or Agriculture, end with a short educational disclaimer.
+
+Start with these 4 lines:
+TITLE: <catchy SEO title>
+DESC: <short 150-char search description>
+IMG: <2 simple English words for stock photo>
+TAGS: <3 comma-separated labels>
+---
+Then write the article using ## Headings, bullet points, FAQs, and Conclusion (no H1 title at top).`;
+          raw = await callAI(prompt);
+        } else {
+          raw = `TITLE: ${topic}
+DESC: Easy-to-understand guide on ${topic} for ${regionLabel} readers.
+IMG: ${niche.split(" ")[0]}
+TAGS: ${niche}, Guide, ${regionLabel}
+---
+*(Demo Mode — Add your free Google Gemini key in ⚙️ Settings to write full 1,000-word AI articles!)*
+
+## Why This Matters Today
+Understanding **${topic}** is becoming essential in **${niche}**. This guide explains the most important points in simple language so anyone can get started safely.
+
+## Key Points to Remember
+- **Keep It Simple:** Focus on the main fundamentals before buying paid tools or courses.
+- **Use Official Sources:** Stick to legal, verified platforms and trusted educational portals.
+- **Stay Consistent:** Small steps every week bring real long-term progress.
+
+## Frequently Asked Questions
+**Is this beginner friendly?**  
+Yes, everything here is written for beginners in ${regionLabel}.
+
+## Conclusion
+Bookmark this post, try one tip today, and check back for more helpful guides!`;
+        }
+
+        let title = topic, desc = "", imgKw = niche.split(" ")[0], tags = niche, bodyMd = raw;
+        if (raw.includes("---")) {
+          const parts = raw.split("---");
+          bodyMd = parts.slice(1).join("---").trim();
+          parts[0].split("\n").forEach(function (l) {
+            if (l.startsWith("TITLE:")) title = l.replace("TITLE:", "").trim();
+            if (l.startsWith("DESC:")) desc = l.replace("DESC:", "").trim();
+            if (l.startsWith("IMG:")) imgKw = l.replace("IMG:", "").trim();
+            if (l.startsWith("TAGS:")) tags = l.replace("TAGS:", "").trim();
+          });
+        }
+
+        el.postTitleInput.value = title;
+        el.postTagsInput.value = tags;
+        state.seoDesc = desc;
+        el.searchDescPreview.textContent = desc ? "Search Description: " + desc : "";
+        el.articleEditor.innerHTML = mdToHtml(bodyMd);
+
+        el.editorSection.classList.remove("hidden");
+        el.publishCard.classList.remove("hidden");
+        updateWordCount();
+
+        await fetchLegalImages(imgKw);
+        el.rawHtmlBox.value = buildFullPostHtml();
+        showToast("Blog post & legal image ready!");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      } finally {
+        el.generateBtn.disabled = false;
+        el.generateBtn.textContent = "✨ Write Unique Blog";
+      }
+    }
+
+    function mdToHtml(md) {
+      let html = "", inUl = false, inCode = false;
+      md.split("\n").forEach(function (line) {
+        const t = line.trim();
+        if (t.startsWith("```")) {
+          if (inUl) { html += "</ul>"; inUl = false; }
+          if (!inCode) { html += "<pre><code>"; inCode = true; }
+          else { html += "</code></pre>"; inCode = false; }
+          return;
+        }
+        if (inCode) { html += escapeHtml(line) + "\n"; return; }
+        if (!t) { if (inUl) { html += "</ul>"; inUl = false; } return; }
+        const fmt = function (s) {
+          return escapeHtml(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>");
+        };
+        if (t.startsWith("### ")) { if (inUl) { html += "</ul>"; inUl = false; } html += "<h3>" + fmt(t.slice(4)) + "</h3>"; }
+        else if (t.startsWith("## ")) { if (inUl) { html += "</ul>"; inUl = false; } html += "<h2>" + fmt(t.slice(3)) + "</h2>"; }
+        else if (t.startsWith("- ") || t.startsWith("* ")) {
+          if (!inUl) { html += "<ul>"; inUl = true; }
+          html += "<li>" + fmt(t.slice(2)) + "</li>";
+        } else {
+          if (inUl) { html += "</ul>"; inUl = false; }
+          html += "<p>" + fmt(t) + "</p>";
+        }
+      });
+      if (inUl) html += "</ul>";
+      return html;
+    }
+
+    // ---------------- LEGAL IMAGES ----------------
+
+    async function fetchLegalImages(query) {
+      state.images = [];
+      state.imgIndex = 0;
+      el.imgPreviewWrap.innerHTML = "<span style='font-size:12px; color:#64748b;'>Finding photo...</span>";
+
+      if (state.pexelsKey) {
+        try {
+          const res = await fetch("https://api.pexels.com/v1/search?query=" + encodeURIComponent(query) + "&per_page=5&orientation=landscape", {
+            headers: { "Authorization": state.pexelsKey }
+          });
+          const d = await res.json();
+          if (d.photos) {
+            state.images = d.photos.map(function (p) {
+              return { url: p.src.large, credit: "Pexels / " + p.photographer, license: "Free Pexels License" };
+            });
+          }
+        } catch (e) {}
+      }
+
+      if (!state.images.length) {
+        try {
+          const url = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=" + encodeURIComponent(query) + "&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&format=json&origin=*";
+          const res = await fetch(url);
+          const data = await res.json();
+          const pages = (data.query && data.query.pages) ? Object.values(data.query.pages) : [];
+          pages.forEach(function (p) {
+            const info = p.imageinfo && p.imageinfo[0];
+            if (info && info.thumburl && /\.(jpg|jpeg|png|webp)$/i.test(info.url)) {
+              const lic = (info.extmetadata && info.extmetadata.LicenseShortName) ? info.extmetadata.LicenseShortName.value : "Wikimedia Commons";
+              state.images.push({ url: info.thumburl, credit: p.title.replace("File:", "").slice(0, 30), license: lic });
+            }
+          });
+        } catch (e) {}
+      }
+
+      renderCurrentImage();
+    }
+
+    function renderCurrentImage() {
+      if (!state.images.length) {
+        el.imgPreviewWrap.innerHTML = "<span style='font-size:12px; color:#64748b;'>No photo found</span>";
+        el.imgMeta.textContent = "Click 'Search Different' and try a simple 1-word keyword.";
+        return;
+      }
+      const img = state.images[state.imgIndex];
+      el.imgPreviewWrap.innerHTML = `<img src="${escapeHtml(img.url)}" alt="Featured" />`;
+      el.imgMeta.textContent = `Photo ${state.imgIndex + 1} of ${state.images.length} • ${img.license} (${img.credit})`;
+      el.rawHtmlBox.value = buildFullPostHtml();
+    }
+
+    function buildFullPostHtml() {
+      let imgBlock = "";
+      if (state.images.length) {
+        const img = state.images[state.imgIndex];
+        imgBlock = `<figure style="text-align:center; margin:14px 0;"><img src="${escapeHtml(img.url)}" alt="${escapeHtml(el.postTitleInput.value)}" style="max-width:100%; border-radius:8px;"/><figcaption style="font-size:12px; color:#666;">Image: ${escapeHtml(img.credit)} (${escapeHtml(img.license)})</figcaption></figure>\n`;
+      }
+      return imgBlock + el.articleEditor.innerHTML;
+    }
+
+    // ---------------- COPY & BLOGGER PUBLISH ----------------
+
+    function copyFullPost() {
+      const html = el.rawHtmlBox.classList.contains("hidden") ? buildFullPostHtml() : el.rawHtmlBox.value;
+      const temp = document.createElement("div");
+      temp.style.position = "fixed"; temp.style.left = "-9999px";
+      temp.style.background = "#fff"; temp.style.color = "#000";
+      temp.innerHTML = html;
+      document.body.appendChild(temp);
+      const r = document.createRange();
+      r.selectNodeContents(temp);
+      const sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(r);
+      document.execCommand("copy");
+      sel.removeAllRanges();
+      document.body.removeChild(temp);
+      showToast("Full post + image copied! Paste into Blogger.");
+    }
+
+    async function sendToBlogger() {
+      if (!state.bloggerToken || !state.blogId) {
+        el.settingsModal.classList.remove("hidden");
+        showToast("Connect your Blogger account in Settings first.");
+        return;
+      }
+      const isDraft = el.publishTypeSelect.value === "draft";
+      const html = el.rawHtmlBox.classList.contains("hidden") ? buildFullPostHtml() : el.rawHtmlBox.value;
+      const labels = el.postTagsInput.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+
+      el.postBloggerBtn.disabled = true;
+      el.postBloggerBtn.textContent = "⏳ Sending...";
+      try {
+        const res = await fetch("https://www.googleapis.com/blogger/v3/blogs/" + encodeURIComponent(state.blogId) + "/posts/?isDraft=" + isDraft, {
+          method: "POST",
+          headers: { "Authorization": "Bearer " + state.bloggerToken, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            kind: "blogger#post",
+            title: el.postTitleInput.value.trim() || "New Post",
+            content: html,
+            labels: labels.length ? labels : [el.niche.value]
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error((data.error && data.error.message) || "Token expired or error");
+
+        el.publishResult.classList.remove("hidden");
+        el.publishResult.innerHTML = isDraft
+          ? `✅ <strong>Saved as Draft!</strong> <a href="https://www.blogger.com/blog/posts/${encodeURIComponent(state.blogId)}" target="_blank" rel="noopener">Open Blogger to Review &amp; Publish</a>`
+          : `🎉 <strong>Published Live!</strong> <a href="${escapeHtml(data.url)}" target="_blank" rel="noopener">View Live Post</a>`;
+        showToast(isDraft ? "Saved to Blogger Drafts!" : "Published Live!");
+      } catch (err) {
+        showToast("Blogger Error: " + err.message);
+      } finally {
+        el.postBloggerBtn.disabled = false;
+        el.postBloggerBtn.textContent = "🟠 Send to Blogger";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    init();
+  </script>
+</body>
+</html>
