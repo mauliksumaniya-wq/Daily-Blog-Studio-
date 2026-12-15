@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Blog Studio</title>
+  <title>NextVibe Blog Studio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -43,11 +43,11 @@
     .status-dot.connected { background: #dcfce7; color: #166534; }
 
     .container {
-      max-width: 1180px;
+      max-width: 1160px;
       margin: 24px auto;
       padding: 0 18px;
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 335px 1fr;
       gap: 22px;
       align-items: start;
     }
@@ -121,7 +121,6 @@
     .btn-success { background: #16a34a; color: #ffffff; }
     .btn-accent { background: #7c3aed; color: #ffffff; }
     .btn-light { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
-    .btn-light.active-slot { background: #0f172a; color: #ffffff; border-color: #0f172a; }
     .btn-full { width: 100%; margin-top: 10px; }
     .btn-sm { padding: 6px 11px; font-size: 12px; }
 
@@ -130,7 +129,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 460px;
+      max-height: 480px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -150,8 +149,6 @@
     .studio-stack { display: flex; flex-direction: column; gap: 18px; }
     .topic-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .topic-bar input { flex: 1; min-width: 220px; }
-    .options-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-    .options-row > div { flex: 1; min-width: 160px; }
 
     .error-banner {
       margin-top: 12px;
@@ -162,7 +159,6 @@
       color: #991b1b;
       font-size: 13px;
     }
-
     .ok-banner {
       margin-top: 8px;
       padding: 8px 12px;
@@ -173,95 +169,84 @@
       font-size: 12.5px;
     }
 
-    .image-box {
+    /* ATTRACTIVE SINGLE BANNER STUDIO */
+    .banner-studio {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-    .slot-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
-      align-items: center;
-    }
-    .image-row {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .image-preview-wrap {
-      width: 260px;
-      height: 150px;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .image-preview-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .image-controls { flex: 1; min-width: 230px; display: flex; flex-direction: column; gap: 8px; }
-    .image-meta { font-size: 12px; color: #475569; }
-    .adsense-safe-tag {
-      display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
       border-radius: 12px;
-      width: fit-content;
+      padding: 16px;
+      margin-bottom: 18px;
     }
-
-    .banner-box {
-      margin-top: 10px;
-      margin-bottom: 14px;
-      padding: 12px;
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      background: #faf5ff;
+    .banner-header {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .banner-box canvas {
+    .banner-canvas-wrap {
       width: 100%;
-      max-width: 480px;
+      display: flex;
+      justify-content: center;
+      background: #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .banner-canvas-wrap canvas {
+      width: 100%;
+      max-width: 680px;
       height: auto;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
+      display: block;
+    }
+    .banner-tip {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 8px;
     }
 
+    /* PROFESSIONAL PARAGRAPH EDITOR */
     .paper-editor {
-      min-height: 360px;
-      max-height: 600px;
+      min-height: 380px;
+      max-height: 620px;
       overflow-y: auto;
-      padding: 24px;
+      padding: 26px 28px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       background: #ffffff;
-      font-size: 15.5px;
-      line-height: 1.75;
+      font-size: 16px;
+      line-height: 1.85;
+      color: #1e293b;
       outline: none;
     }
     .paper-editor:focus { border-color: #2563eb; }
-    .paper-editor h2 { margin-top: 20px; margin-bottom: 8px; font-size: 19px; color: #0f172a; }
-    .paper-editor h3 { margin-top: 14px; margin-bottom: 6px; font-size: 16px; color: #1e293b; }
-    .paper-editor p { margin-bottom: 12px; }
-    .paper-editor ul, .paper-editor ol { margin-left: 22px; margin-bottom: 12px; }
-    .paper-editor figure { margin: 18px 0; text-align: center; }
-    .paper-editor figure img { max-width: 100%; max-height: 330px; border-radius: 8px; object-fit: cover; }
-    .paper-editor figcaption { font-size: 12px; color: #64748b; margin-top: 5px; }
+    .paper-editor h2 {
+      margin-top: 26px;
+      margin-bottom: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 6px;
+    }
+    .paper-editor h3 {
+      margin-top: 18px;
+      margin-bottom: 8px;
+      font-size: 17px;
+      color: #1e293b;
+    }
+    .paper-editor p {
+      margin-bottom: 16px;
+    }
     .paper-editor pre {
-      background: #0f172a; color: #f8fafc; padding: 12px; border-radius: 8px;
-      overflow-x: auto; margin: 12px 0; font-size: 13px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 16px 0;
+      font-size: 13.5px;
+      line-height: 1.5;
     }
 
     .info-bar {
@@ -305,7 +290,7 @@
     }
     .modal-box {
       background: #ffffff;
-      width: 100%; max-width: 510px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
       border-radius: 14px; padding: 22px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.2);
     }
@@ -340,17 +325,18 @@
 
   <header class="header">
     <div class="logo-area">
-      <h1>📝 Daily Blog Studio</h1>
-      <p>Simple 3-Step Tool: Pick Trend &rarr; Write Blog + Place 3 Topic Photos &rarr; Post to Blogger</p>
+      <h1>📝 NextVibe Blog Studio</h1>
+      <p>Pick Trend &rarr; Download 1 Attractive Banner + Clean Professional Paragraphs &rarr; Post to Blogger</p>
     </div>
     <div class="header-right">
       <span id="aiBadge" class="status-dot">AI: Demo Mode</span>
       <span id="bloggerBadge" class="status-dot">Blogger: Not Connected</span>
-      <button id="openSettingsBtn" class="btn btn-light btn-sm">⚙️ Settings (AI, Photos &amp; Blogger)</button>
+      <button id="openSettingsBtn" class="btn btn-light btn-sm">⚙️ Settings (AI &amp; Blogger)</button>
     </div>
   </header>
 
   <main class="container">
+    <!-- STEP 1 -->
     <section class="card">
       <span class="step-badge">Step 1</span>
       <h2>Choose Category &amp; Trend</h2>
@@ -381,83 +367,50 @@
       </div>
     </section>
 
+    <!-- STEP 2 & 3 -->
     <div class="studio-stack">
       <section class="card">
         <span class="step-badge">Step 2</span>
-        <h2>Generate Blog &amp; Topic Photographs</h2>
+        <h2>Generate 1 Attractive Banner + Professional Paragraphs</h2>
 
-        <label for="topicInput">Your Blog Topic (Click any trend on the left or type your own):</label>
+        <label for="topicInput">Your Blog Topic (Click a trend on the left or type your own):</label>
         <div class="topic-bar">
           <input type="text" id="topicInput" placeholder="Select a topic from the left..." />
-          <button id="generateBtn" class="btn btn-primary">✨ Write Unique Blog</button>
-        </div>
-
-        <div class="options-row">
-          <div>
-            <label for="wordLengthSelect">Article Length</label>
-            <select id="wordLengthSelect">
-              <option value="650">Short (~650 words)</option>
-              <option value="1000">Medium (~1,000 words)</option>
-              <option value="1350" selected>Long Format (1,000–1,500 words — Best for AdSense)</option>
-            </select>
-          </div>
-          <div>
-            <label for="imageCountSelect">Pictures in Blog</label>
-            <select id="imageCountSelect">
-              <option value="3" selected>3 Pictures (Top + 2 Sections)</option>
-              <option value="2">2 Pictures (Top + Middle)</option>
-              <option value="1">1 Picture (Top Only)</option>
-            </select>
-          </div>
+          <select id="wordLengthSelect" style="width:205px;">
+            <option value="700">Medium (~700 words)</option>
+            <option value="1100" selected>Long (1,000–1,300 words)</option>
+            <option value="1450">Deep Guide (~1,500 words)</option>
+          </select>
+          <button id="generateBtn" class="btn btn-primary">✨ Write Blog + Banner</button>
         </div>
         <input type="hidden" id="contextInput" value="" />
 
         <div id="step2Error" class="error-banner hidden"></div>
 
         <div id="editorSection" class="hidden" style="margin-top: 18px;">
-          <!-- MULTI-SLOT PHOTO MANAGER -->
-          <div class="image-box">
-            <div class="slot-tabs">
-              <span style="font-size:12px; font-weight:700; color:#475569;">Edit Photo:</span>
-              <button class="btn btn-light btn-sm active-slot" data-slot="0">📸 Photo 1 (Top)</button>
-              <button class="btn btn-light btn-sm" data-slot="1">📸 Photo 2 (Middle)</button>
-              <button class="btn btn-light btn-sm" data-slot="2">📸 Photo 3 (Lower)</button>
-              <span class="adsense-safe-tag" style="margin-left:auto;">✅ AdSense Safe</span>
-            </div>
-
-            <div class="image-row">
-              <div class="image-preview-wrap" id="imgPreviewWrap">
-                <span style="font-size:12px; color:#64748b;">Finding photos...</span>
+          <!-- SINGLE ATTRACTIVE BANNER -->
+          <div class="banner-studio">
+            <div class="banner-header">
+              <div>
+                <strong style="font-size:14px;">🎨 Featured Blog Banner (100% Copyright-Free &amp; AdSense Safe)</strong>
               </div>
-              <div class="image-controls">
-                <div id="imgMeta" class="image-meta">Searching topic photos...</div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button id="prevImgBtn" class="btn btn-light btn-sm">◀ Prev</button>
-                  <button id="nextImgBtn" class="btn btn-light btn-sm">Next ▶</button>
-                  <button id="searchCustomImgBtn" class="btn btn-primary btn-sm">🔍 Search Photo for This Spot</button>
-                  <button id="makeBannerBtn" class="btn btn-accent btn-sm">🎨 Custom Banner</button>
-                </div>
-                <p style="font-size:11.5px; color:#64748b;">
-                  Tip: Want ultra-crisp photos? Add a free 30-sec <a href="https://pixabay.com/api/docs/" target="_blank" rel="noopener">Pixabay Key</a> in ⚙️ Settings!
-                </p>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="changeStyleBtn" class="btn btn-accent btn-sm">🎨 Change Style</button>
+                <button id="downloadBannerBtn" class="btn btn-success btn-sm">⬇️ Download Banner (PNG)</button>
               </div>
             </div>
+            <div class="banner-canvas-wrap">
+              <canvas id="bannerCanvas" width="1200" height="630"></canvas>
+            </div>
+            <p class="banner-tip">
+              👆 <strong>How to use this banner:</strong> Click <strong>Download Banner (PNG)</strong>, then upload it once at the very top of your post in Blogger!
+            </p>
           </div>
 
-          <div id="bannerBox" class="banner-box hidden">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <strong style="font-size:13px;">🎨 100% Original Thumbnail (Zero Copyright Risk)</strong>
-              <div style="display:flex; gap:6px;">
-                <button id="shuffleBannerBtn" class="btn btn-light btn-sm">🎲 Change Color</button>
-                <button id="downloadBannerBtn" class="btn btn-success btn-sm">⬇️ Download PNG</button>
-              </div>
-            </div>
-            <canvas id="bannerCanvas" width="1200" height="630"></canvas>
-          </div>
-
+          <!-- TITLE & TAGS -->
           <div style="display:grid; grid-template-columns: 2fr 1fr; gap:10px; margin-bottom:12px;">
             <div>
-              <label for="postTitleInput">Blog Title (You can edit)</label>
+              <label for="postTitleInput">Blog Title (Updates Banner Automatically)</label>
               <input type="text" id="postTitleInput" />
             </div>
             <div>
@@ -466,14 +419,15 @@
             </div>
           </div>
 
+          <!-- CLEAN PARAGRAPH EDITOR -->
           <div class="info-bar">
-            <span>✏️ <strong>Preview &amp; Edit:</strong> All photos are placed inside their sections below. Click anywhere to edit!</span>
+            <span>✏️ <strong>Professional Paragraph Editor:</strong> Click inside to edit or add 2 sentences in your own words.</span>
             <span id="wordCountBadge">0 words</span>
           </div>
 
           <div id="articleEditor" class="paper-editor" contenteditable="true"></div>
 
-          <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <button id="toggleHtmlBtn" class="btn btn-light btn-sm">Show / Edit Raw HTML</button>
             <span id="searchDescPreview" style="font-size:12px; color:#64748b;"></span>
           </div>
@@ -483,9 +437,9 @@
 
       <section id="publishCard" class="card">
         <span class="step-badge">Step 3</span>
-        <h2>Send to Your Blogger Blog</h2>
+        <h2>Send Article to Blogger</h2>
         <p style="font-size:13.5px; color:#475569;">
-          Generate your blog in Step 2 first, then click <strong>Send to Blogger</strong> or <strong>Copy Full Post</strong>.
+          Send as a <strong>Draft</strong> to Blogger, upload your downloaded banner at the top, and click Publish!
         </p>
 
         <div class="publish-row">
@@ -496,7 +450,7 @@
             </select>
           </div>
           <div class="publish-btns">
-            <button id="copyPostBtn" class="btn btn-success">📋 Copy Full Post</button>
+            <button id="copyPostBtn" class="btn btn-success">📋 Copy Formatted Article</button>
             <button id="postBloggerBtn" class="btn btn-blogger">🟠 Send to Blogger</button>
           </div>
         </div>
@@ -507,6 +461,7 @@
     </div>
   </main>
 
+  <!-- SETTINGS MODAL -->
   <div id="settingsModal" class="modal hidden">
     <div class="modal-box">
       <div class="modal-head">
@@ -515,9 +470,15 @@
       </div>
 
       <div class="section-box">
-        <strong>1. Free AI Writer Key</strong>
+        <strong>1. Brand Name (Shown on Banner)</strong>
+        <label for="brandNameInput">Your Blog Name</label>
+        <input type="text" id="brandNameInput" value="NextVibe Journal" />
+      </div>
+
+      <div class="section-box">
+        <strong>2. Free AI Writer Key</strong>
         <p style="font-size:12px; color:#64748b; margin-top:2px;">
-          Get a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (or <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq Console</a>).
+          Get a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.
         </p>
         <label for="aiProviderSelect">Provider</label>
         <select id="aiProviderSelect">
@@ -525,22 +486,11 @@
           <option value="groq">Groq Cloud (Free &amp; Fast)</option>
         </select>
         <label for="aiKeyInput">API Key</label>
-        <input type="password" id="aiKeyInput" placeholder="Paste Gemini (AIza...) or Groq (gsk_...) key..." />
+        <input type="password" id="aiKeyInput" placeholder="Paste Gemini (AIza...) or Groq key..." />
         <label for="aiModelInput">AI Model Name</label>
         <input type="text" id="aiModelInput" value="gemini-3.5-flash-lite" />
         <button id="testAiBtn" class="btn btn-light btn-sm" style="margin-top:8px;">🧪 Test AI Key &amp; Auto-Fix Model</button>
         <div id="aiTestStatus" class="hidden"></div>
-      </div>
-
-      <div class="section-box">
-        <strong>2. Free Topic Photo Keys (Recommended for Best Photos!)</strong>
-        <p style="font-size:12px; color:#64748b; margin-top:2px;">
-          Get a free instant key at <a href="https://pixabay.com/api/docs/" target="_blank" rel="noopener">Pixabay API</a> (scroll down after login to see your key) or <a href="https://www.pexels.com/api/" target="_blank" rel="noopener">Pexels API</a>.
-        </p>
-        <label for="pixabayKeyInput">Pixabay API Key (Best for All 6 Niches + Anime Art)</label>
-        <input type="password" id="pixabayKeyInput" placeholder="Optional: Paste Pixabay API key..." />
-        <label for="pexelsKeyInput">Pexels API Key (Optional Extra Photos)</label>
-        <input type="password" id="pexelsKeyInput" placeholder="Optional: Paste Pexels API key..." />
       </div>
 
       <div class="section-box">
@@ -572,45 +522,31 @@
   <script>
     const storedModel = localStorage.getItem("dbs_model");
     const state = {
+      brandName: localStorage.getItem("dbs_brand_name") || "NextVibe Journal",
       provider: localStorage.getItem("dbs_provider") || "gemini",
       aiKey: localStorage.getItem("dbs_ai_key") || "",
       model: (!storedModel || storedModel === "gemini-2.5-flash") ? "gemini-3.5-flash-lite" : storedModel,
-      pixabayKey: localStorage.getItem("dbs_pixabay_key") || "",
-      pexelsKey: localStorage.getItem("dbs_pexels_key") || "",
       bloggerToken: localStorage.getItem("dbs_blogger_token") || "",
       blogId: localStorage.getItem("dbs_blog_id") || "",
       blogName: localStorage.getItem("dbs_blog_name") || "",
       trends: [],
-      // Each slot (0, 1, 2) holds its own list of topic-matched photos + selected index
-      slotImages: [[], [], []],
-      slotIndex: [0, 0, 0],
-      activeSlot: 0,
-      bannerThemeIndex: 0,
+      bannerStyleIndex: 0,
       seoDesc: ""
     };
 
-    const NICHE_FALLBACK_KEYWORDS = {
-      "Technology and Coding": ["software coding laptop", "computer programming screen", "modern technology desk"],
-      "Education": ["students studying library", "books notebook desk", "university classroom"],
-      "Agriculture": ["green farm crops", "farmer agriculture field", "tractor farming harvest"],
-      "Personal Finance Education": ["money savings calculator", "financial planning desk", "coins jar investment"],
-      "AI Tools and Tutorials": ["artificial intelligence robot", "futuristic digital technology", "laptop workspace modern"],
-      "New Trending Anime": ["tokyo neon night", "japanese cherry blossom", "japan traditional lantern"]
-    };
-
-    const BANNER_THEMES = [
-      ["#0f172a", "#2563eb"],
-      ["#1e1b4b", "#7c3aed"],
-      ["#064e3b", "#10b981"],
-      ["#431407", "#ea580c"],
-      ["#3b0764", "#db2777"]
+    const BANNER_STYLES = [
+      { bg1: "#0f172a", bg2: "#1d4ed8", accent: "#60a5fa", badgeBg: "rgba(96,165,250,0.22)" },
+      { bg1: "#1e1b4b", bg2: "#7c3aed", accent: "#c4b5fd", badgeBg: "rgba(196,181,253,0.22)" },
+      { bg1: "#064e3b", bg2: "#059669", accent: "#6ee7b7", badgeBg: "rgba(110,231,183,0.22)" },
+      { bg1: "#450a0a", bg2: "#dc2626", accent: "#fca5a5", badgeBg: "rgba(252,165,165,0.22)" },
+      { bg1: "#431407", bg2: "#ea580c", accent: "#fdba74", badgeBg: "rgba(253,186,116,0.22)" },
+      { bg1: "#0c4a6e", bg2: "#0284c7", accent: "#7dd3fc", badgeBg: "rgba(125,211,252,0.22)" }
     ];
 
     const el = {
       niche: document.getElementById("nicheSelect"),
       region: document.getElementById("regionSelect"),
       wordLength: document.getElementById("wordLengthSelect"),
-      imageCount: document.getElementById("imageCountSelect"),
       loadTrendsBtn: document.getElementById("loadTrendsBtn"),
       moreIdeasBtn: document.getElementById("moreIdeasBtn"),
       trendsBox: document.getElementById("trendsBox"),
@@ -619,15 +555,8 @@
       generateBtn: document.getElementById("generateBtn"),
       step2Error: document.getElementById("step2Error"),
       editorSection: document.getElementById("editorSection"),
-      imgPreviewWrap: document.getElementById("imgPreviewWrap"),
-      imgMeta: document.getElementById("imgMeta"),
-      prevImgBtn: document.getElementById("prevImgBtn"),
-      nextImgBtn: document.getElementById("nextImgBtn"),
-      searchCustomImgBtn: document.getElementById("searchCustomImgBtn"),
-      makeBannerBtn: document.getElementById("makeBannerBtn"),
-      bannerBox: document.getElementById("bannerBox"),
       bannerCanvas: document.getElementById("bannerCanvas"),
-      shuffleBannerBtn: document.getElementById("shuffleBannerBtn"),
+      changeStyleBtn: document.getElementById("changeStyleBtn"),
       downloadBannerBtn: document.getElementById("downloadBannerBtn"),
       postTitleInput: document.getElementById("postTitleInput"),
       postTagsInput: document.getElementById("postTagsInput"),
@@ -646,13 +575,12 @@
       openSettingsBtn: document.getElementById("openSettingsBtn"),
       settingsModal: document.getElementById("settingsModal"),
       closeSettingsBtn: document.getElementById("closeSettingsBtn"),
+      brandNameInput: document.getElementById("brandNameInput"),
       aiProviderSelect: document.getElementById("aiProviderSelect"),
       aiKeyInput: document.getElementById("aiKeyInput"),
       aiModelInput: document.getElementById("aiModelInput"),
       testAiBtn: document.getElementById("testAiBtn"),
       aiTestStatus: document.getElementById("aiTestStatus"),
-      pixabayKeyInput: document.getElementById("pixabayKeyInput"),
-      pexelsKeyInput: document.getElementById("pexelsKeyInput"),
       bloggerTokenInput: document.getElementById("bloggerTokenInput"),
       fetchBlogsBtn: document.getElementById("fetchBlogsBtn"),
       bloggerTestStatus: document.getElementById("bloggerTestStatus"),
@@ -670,63 +598,13 @@
       el.moreIdeasBtn.addEventListener("click", generateMoreIdeas);
       el.generateBtn.addEventListener("click", generateBlog);
 
-      // Photo slot switcher (Photo 1 / Photo 2 / Photo 3)
-      document.querySelectorAll("[data-slot]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll("[data-slot]").forEach(function (b) { b.classList.remove("active-slot"); });
-          btn.classList.add("active-slot");
-          state.activeSlot = parseInt(btn.getAttribute("data-slot"), 10);
-          renderSlotPreview();
-        });
+      el.changeStyleBtn.addEventListener("click", function () {
+        state.bannerStyleIndex = (state.bannerStyleIndex + 1) % BANNER_STYLES.length;
+        drawAttractiveBanner();
       });
+      el.downloadBannerBtn.addEventListener("click", downloadBannerPng);
 
-      el.prevImgBtn.addEventListener("click", function () {
-        const s = state.activeSlot;
-        const list = state.slotImages[s];
-        if (list.length) {
-          state.slotIndex[s] = (state.slotIndex[s] - 1 + list.length) % list.length;
-          updateSlotInEditor(s);
-          renderSlotPreview();
-        }
-      });
-      el.nextImgBtn.addEventListener("click", function () {
-        const s = state.activeSlot;
-        const list = state.slotImages[s];
-        if (list.length) {
-          state.slotIndex[s] = (state.slotIndex[s] + 1) % list.length;
-          updateSlotInEditor(s);
-          renderSlotPreview();
-        }
-      });
-      el.searchCustomImgBtn.addEventListener("click", async function () {
-        const s = state.activeSlot;
-        const q = prompt("Type 2-3 simple words for Photo " + (s + 1) + " (e.g., tractor field, laptop code, japan neon):");
-        if (q && q.trim()) {
-          el.imgPreviewWrap.innerHTML = "<span style='font-size:12px; color:#64748b;'>Searching...</span>";
-          const found = await searchSingleSlotPhotos(q.trim(), el.niche.value);
-          if (found.length) {
-            state.slotImages[s] = found;
-            state.slotIndex[s] = 0;
-            updateSlotInEditor(s);
-            renderSlotPreview();
-            showToast("Updated Photo " + (s + 1) + "!");
-          } else {
-            renderSlotPreview();
-            showToast("No photos found for that word. Try simpler words.");
-          }
-        }
-      });
-
-      el.makeBannerBtn.addEventListener("click", function () {
-        el.bannerBox.classList.toggle("hidden");
-        drawCustomBanner();
-      });
-      el.shuffleBannerBtn.addEventListener("click", function () {
-        state.bannerThemeIndex = (state.bannerThemeIndex + 1) % BANNER_THEMES.length;
-        drawCustomBanner();
-      });
-      el.downloadBannerBtn.addEventListener("click", downloadCustomBanner);
-
+      el.postTitleInput.addEventListener("input", drawAttractiveBanner);
       el.articleEditor.addEventListener("input", function () {
         updateWordCount();
         el.rawHtmlBox.value = el.articleEditor.innerHTML;
@@ -741,7 +619,7 @@
         updateWordCount();
       });
 
-      el.copyPostBtn.addEventListener("click", copyFullPost);
+      el.copyPostBtn.addEventListener("click", copyFormattedArticle);
       el.postBloggerBtn.addEventListener("click", sendToBlogger);
 
       setupSettings();
@@ -781,11 +659,10 @@
     function updateWordCount() {
       const text = (el.articleEditor.innerText || "").trim();
       const count = text ? text.split(/\s+/).length : 0;
-      const imgCount = el.articleEditor.querySelectorAll("img").length;
-      el.wordCountBadge.textContent = count + " words • " + imgCount + " photo(s)" + (count >= 800 ? " ✅" : "");
+      el.wordCountBadge.textContent = count + " words" + (count >= 750 ? " ✅" : "");
     }
 
-    // ---------------- GEMINI AUTO-MODEL DETECTION ----------------
+    // ---------------- GEMINI AUTO-MODEL ----------------
 
     async function findWorkingGeminiModel(apiKey) {
       const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(apiKey));
@@ -843,15 +720,14 @@
       throw new Error(errMsg);
     }
 
-    // ---------------- SETTINGS MODAL ----------------
+    // ---------------- SETTINGS ----------------
 
     function setupSettings() {
       el.openSettingsBtn.addEventListener("click", function () {
+        el.brandNameInput.value = state.brandName;
         el.aiProviderSelect.value = state.provider;
         el.aiKeyInput.value = state.aiKey;
         el.aiModelInput.value = state.model;
-        el.pixabayKeyInput.value = state.pixabayKey;
-        el.pexelsKeyInput.value = state.pexelsKey;
         el.bloggerTokenInput.value = state.bloggerToken;
         el.blogIdInput.value = state.blogId;
         el.aiTestStatus.classList.add("hidden");
@@ -874,7 +750,7 @@
         el.testAiBtn.textContent = "Testing...";
         try {
           if (provider === "gemini") {
-            const reply = await callGeminiWithAutoFallback(key, model || "gemini-3.5-flash-lite", "Say OK in 2 words.");
+            await callGeminiWithAutoFallback(key, model || "gemini-3.5-flash-lite", "Say OK.");
             el.aiModelInput.value = state.model;
             showBoxMessage(el.aiTestStatus, "✅ <strong>Gemini Connected!</strong> Model: <code>" + escapeHtml(state.model) + "</code>", false);
           } else {
@@ -932,26 +808,25 @@
       });
 
       el.saveSettingsBtn.addEventListener("click", function () {
+        state.brandName = el.brandNameInput.value.trim() || "NextVibe Journal";
         state.provider = el.aiProviderSelect.value;
         state.aiKey = el.aiKeyInput.value.trim();
         state.model = el.aiModelInput.value.trim() || (state.provider === "gemini" ? "gemini-3.5-flash-lite" : "llama-3.3-70b-versatile");
-        state.pixabayKey = el.pixabayKeyInput.value.trim();
-        state.pexelsKey = el.pexelsKeyInput.value.trim();
         state.bloggerToken = el.bloggerTokenInput.value.trim();
         state.blogId = el.blogIdInput.value.trim();
         const opt = el.blogSelect.options[el.blogSelect.selectedIndex];
         state.blogName = (opt && opt.value) ? opt.text.split(" (")[0] : state.blogId;
 
+        localStorage.setItem("dbs_brand_name", state.brandName);
         localStorage.setItem("dbs_provider", state.provider);
         localStorage.setItem("dbs_ai_key", state.aiKey);
         localStorage.setItem("dbs_model", state.model);
-        localStorage.setItem("dbs_pixabay_key", state.pixabayKey);
-        localStorage.setItem("dbs_pexels_key", state.pexelsKey);
         localStorage.setItem("dbs_blogger_token", state.bloggerToken);
         localStorage.setItem("dbs_blog_id", state.blogId);
         localStorage.setItem("dbs_blog_name", state.blogName);
 
         updateStatusBadges();
+        if (!el.editorSection.classList.contains("hidden")) drawAttractiveBanner();
         el.settingsModal.classList.add("hidden");
         showToast("Settings saved!");
       });
@@ -1089,7 +964,7 @@
       }
     }
 
-    // ---------------- BLOG GENERATOR (1000-1500 WORDS, CLEAN FORMATTING) ----------------
+    // ---------------- PROFESSIONAL PARAGRAPH BLOG GENERATOR ----------------
 
     async function generateBlog() {
       const topic = el.topicInput.value.trim();
@@ -1110,82 +985,62 @@
       try {
         let raw = "";
         if (state.aiKey) {
-          const prompt = `Write a 100% original, engaging, human-sounding blog post in clean Markdown.
+          const prompt = `You are a professional editorial magazine writer. Write a 100% original, deeply informative blog post in clean Markdown.
 Topic: ${topic}
 Category: ${niche}
 Audience: ${regionLabel}
-Target Word Count: Write thoroughly in ~${targetWords} words.
+Target Length: ~${targetWords} words
 
-FORMATTING & SAFETY RULES:
-- Use 5 to 6 clear ## Headings so the article is well-organized.
-- Keep paragraphs short (2 to 3 sentences each) so it is very easy to read on mobile. Use bullet points and numbered steps where helpful.
-- Never copy sentences from any site.
-- Strictly legal and safe (for Anime, only mention official platforms like Crunchyroll, Netflix, Muse Asia, Ani-One).
-- For Personal Finance or Agriculture, end with a short educational disclaimer.
+STRICT WRITING & PARAGRAPH FORMATTING RULES:
+1. Write ONLY in smooth, well-structured, professional paragraphs (DO NOT use bulleted or numbered lists—explain everything naturally inside flowing, polished paragraphs!).
+2. Keep every paragraph concise and easy to read (3 to 4 sentences per paragraph), separated cleanly by blank lines.
+3. Organize the article with 5 to 6 clear ## Section Headings so readers can scan easily.
+4. Use **bold text** naturally on key phrases to highlight important ideas.
+5. Never copy sentences from any site. Strictly legal and safe (for Anime, only mention official platforms like Crunchyroll, Netflix, Muse Asia, Ani-One).
+6. For Personal Finance or Agriculture, end with a clean educational disclaimer paragraph.
 
-Start with these exact 6 lines:
-TITLE: <catchy SEO title>
-DESC: <short 150-char search description>
-IMG1: <2-3 simple visual photo nouns for the main topic, e.g. "solar panels green farm">
-IMG2: <2-3 simple visual photo nouns for the middle section, e.g. "farmer checking tablet crops">
-IMG3: <2-3 simple visual photo nouns for the later section, e.g. "organic harvest vegetables">
+Start with these exact 3 metadata lines:
+TITLE: <catchy, professional SEO title>
+DESC: <150-character search description>
 TAGS: <3 comma-separated labels>
 ---
-Then write the complete blog post (do NOT put an H1 # title at the top). Include an Intro, 5-6 ## Headings, FAQs, and Conclusion.`;
+Then write the full editorial article (do NOT include an H1 # title at the top).`;
           raw = await callAI(prompt);
         } else {
-          const kws = NICHE_FALLBACK_KEYWORDS[niche] || ["technology", "learning", "workspace"];
           raw = `TITLE: ${topic}
-DESC: Easy-to-understand guide on ${topic} for ${regionLabel} readers.
-IMG1: ${kws[0]}
-IMG2: ${kws[1] || kws[0]}
-IMG3: ${kws[2] || kws[0]}
+DESC: A clear, well-structured guide on ${topic} written for ${regionLabel} readers.
 TAGS: ${niche}, Guide, ${regionLabel}
 ---
-*(Demo Mode — Add your free Google Gemini key in ⚙️ Settings to write full ${targetWords}-word live AI articles!)*
+*(Demo Mode — Add your free Google Gemini key in ⚙️ Settings to write full ${targetWords}-word live articles in professional paragraphs!)*
 
-In **${regionLabel}**, interest around **${topic}** is growing fast. Whether you are a student, creator, or beginner, understanding the basics clearly saves both time and effort.
+In **${regionLabel}**, conversations around **${topic}** have grown rapidly across the **${niche}** community. As more students, professionals, and everyday learners search for trustworthy answers, having a clear and structured explanation makes all the difference.
 
-## Why ${topic} Matters Today
-Many readers start searching about **${niche}** without a structured roadmap. Having clear, verified steps helps you avoid common beginner mistakes and build real confidence.
+## Understanding the Core Idea Behind ${topic}
+Many newcomers feel overwhelmed when they first explore **${niche}** because most online guides jump straight into complicated jargon. When you break the topic down into its core principles, however, everything becomes far easier to follow and apply in daily life.
 
-## Key Fundamentals You Should Know
-- **Start With Reliable Basics:** Focus on core principles before buying expensive tools or services.
-- **Always Verify Official Sources:** Stick to legal platforms, official portals, and trusted guides.
-- **Practice Step by Step:** Consistent weekly progress gives far better results than rushing.
+Taking a calm, step-by-step approach allows you to build real confidence before making any major decisions. Rather than chasing shortcuts, focusing on verified fundamentals creates lasting progress over time.
 
-## Practical Step-by-Step Guide
-Begin by writing down your main goal for **${topic}**. Break that goal into small daily tasks that take 20 to 30 minutes to complete.
+## Why This Matters for Readers in ${regionLabel}
+Local context plays a major role in how new ideas and tools work in practice. In **${regionLabel}**, access to free digital resources and official platforms has made learning more accessible than ever before for people from every background.
 
-Keep notes on what works best for you in **${regionLabel}**, and review official updates once a week so your knowledge stays fresh.
+By choosing reliable and legal sources from the very beginning, you protect your time and avoid the common traps that slow down most beginners. Consistency, even for twenty minutes a day, leads to noticeable improvement within just a few weeks.
 
-## Common Mistakes to Avoid
-Many beginners try to skip foundational steps or rely on unverified shortcuts. Taking time to check reliable information protects your progress and keeps everything safe.
+## Practical Ways to Apply What You Learn
+Start by identifying one specific goal you want to achieve this month within **${niche}**. Write down the exact problem you are trying to solve, and test one practical method carefully before moving on to the next stage.
 
-## Frequently Asked Questions
-**Q1: Is this guide suitable for complete beginners?**  
-Yes! Every section is explained in plain, easy-to-follow steps.
+Keeping short personal notes about what works well in your routine helps turn passive reading into genuine skill. Over time, these small habits compound into strong expertise that serves you for years.
 
-**Q2: How can I generate full 1,200+ word articles?**  
-Open ⚙️ Settings, paste your free Google Gemini API key, and select Long Format.
-
-## Conclusion
-Getting started with **${topic}** is simple when you follow the right steps. Bookmark this page, apply one tip today, and share it with someone who needs it!`;
+## Final Thoughts
+Mastering **${topic}** does not require expensive tools or complicated strategies. Stay curious, rely on trusted official information, and revisit key fundamentals whenever you want to sharpen your skills.`;
         }
 
-        const kws = NICHE_FALLBACK_KEYWORDS[niche] || ["technology", "learning", "workspace"];
         let title = topic, desc = "", tags = niche, bodyMd = raw;
-        let imgQ1 = kws[0], imgQ2 = kws[1] || kws[0], imgQ3 = kws[2] || kws[0];
-
         if (raw.includes("---")) {
           const parts = raw.split("---");
           bodyMd = parts.slice(1).join("---").trim();
           parts[0].split("\n").forEach(function (l) {
             if (l.startsWith("TITLE:")) title = l.replace("TITLE:", "").trim();
             if (l.startsWith("DESC:")) desc = l.replace("DESC:", "").trim();
-            if (l.startsWith("IMG1:")) imgQ1 = l.replace("IMG1:", "").trim();
-            if (l.startsWith("IMG2:")) imgQ2 = l.replace("IMG2:", "").trim();
-            if (l.startsWith("IMG3:")) imgQ3 = l.replace("IMG3:", "").trim();
             if (l.startsWith("TAGS:")) tags = l.replace("TAGS:", "").trim();
           });
         }
@@ -1194,308 +1049,177 @@ Getting started with **${topic}** is simple when you follow the right steps. Boo
         el.postTagsInput.value = tags;
         state.seoDesc = desc;
         el.searchDescPreview.textContent = desc ? "Search Description: " + desc : "";
-        el.articleEditor.innerHTML = mdToHtml(bodyMd);
+
+        el.articleEditor.innerHTML = mdToProfessionalHtml(bodyMd);
         el.editorSection.classList.remove("hidden");
 
-        // Fetch topic-specific photos for each of the 3 positions & place properly!
-        await populateAndPlaceAllImages([imgQ1, imgQ2, imgQ3], niche);
-        if (!el.bannerBox.classList.contains("hidden")) drawCustomBanner();
+        drawAttractiveBanner();
         updateWordCount();
         el.rawHtmlBox.value = el.articleEditor.innerHTML;
-        showToast("Blog + topic photos placed cleanly!");
+        showToast("Attractive banner + professional paragraphs ready!");
       } catch (err) {
         showBoxMessage(el.step2Error, "❌ <strong>AI Error:</strong> " + escapeHtml(err.message), true);
       } finally {
         el.generateBtn.disabled = false;
-        el.generateBtn.textContent = "✨ Write Unique Blog";
+        el.generateBtn.textContent = "✨ Write Blog + Banner";
       }
     }
 
-    function mdToHtml(md) {
-      let html = "", inUl = false, inCode = false;
-      md.split("\n").forEach(function (line) {
+    // Converts Markdown into clean, well-spaced HTML paragraphs ready for Blogger
+    function mdToProfessionalHtml(md) {
+      let html = "", inCode = false;
+      const lines = md.split("\n");
+
+      lines.forEach(function (line) {
         const t = line.trim();
         if (t.startsWith("```")) {
-          if (inUl) { html += "</ul>"; inUl = false; }
-          if (!inCode) { html += "<pre><code>"; inCode = true; }
-          else { html += "</code></pre>"; inCode = false; }
+          if (!inCode) {
+            html += `<pre style="background:#0f172a; color:#f8fafc; padding:14px; border-radius:8px; overflow-x:auto; margin:16px 0; font-size:13.5px;"><code>`;
+            inCode = true;
+          } else {
+            html += `</code></pre>\n`;
+            inCode = false;
+          }
           return;
         }
         if (inCode) { html += escapeHtml(line) + "\n"; return; }
-        if (!t) { if (inUl) { html += "</ul>"; inUl = false; } return; }
+        if (!t) return;
+
         const fmt = function (s) {
-          return escapeHtml(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>");
+          return escapeHtml(s)
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+            .replace(/\*(.+?)\*/g, "<em>$1</em>")
+            .replace(/`([^`]+)`/g, `<code style="background:#f1f5f9; padding:2px 5px; border-radius:4px;">$1</code>`);
         };
-        if (t.startsWith("### ")) { if (inUl) { html += "</ul>"; inUl = false; } html += "<h3>" + fmt(t.slice(4)) + "</h3>"; }
-        else if (t.startsWith("## ")) { if (inUl) { html += "</ul>"; inUl = false; } html += "<h2>" + fmt(t.slice(3)) + "</h2>"; }
-        else if (t.startsWith("- ") || t.startsWith("* ")) {
-          if (!inUl) { html += "<ul>"; inUl = true; }
-          html += "<li>" + fmt(t.slice(2)) + "</li>";
+
+        if (t.startsWith("### ")) {
+          html += `<h3 style="margin-top:20px; margin-bottom:10px; font-size:18px; color:#1e293b;">${fmt(t.slice(4))}</h3>\n`;
+        } else if (t.startsWith("## ")) {
+          html += `<h2 style="margin-top:26px; margin-bottom:12px; font-size:21px; color:#0f172a;">${fmt(t.slice(3))}</h2>\n`;
+        } else if (t.startsWith("# ")) {
+          html += `<h2 style="margin-top:26px; margin-bottom:12px; font-size:21px; color:#0f172a;">${fmt(t.slice(2))}</h2>\n`;
         } else {
-          if (inUl) { html += "</ul>"; inUl = false; }
-          html += "<p>" + fmt(t) + "</p>";
+          // Clean paragraph with generous editorial spacing for Blogger
+          const cleanText = t.replace(/^[-*]\s+/, "");
+          html += `<p style="margin-bottom:16px; line-height:1.8;">${fmt(cleanText)}</p>\n`;
         }
       });
-      if (inUl) html += "</ul>";
+
+      if (inCode) html += "</code></pre>\n";
       return html;
     }
 
-    // ---------------- TOPIC-MATCHED PHOTO ENGINE ----------------
+    // ---------------- ATTRACTIVE 1200x630 BLOG BANNER ----------------
 
-    async function searchPixabay(query, niche) {
-      if (!state.pixabayKey) return [];
-      try {
-        const imgType = (niche === "New Trending Anime") ? "illustration" : "photo";
-        const url = "https://pixabay.com/api/?key=" + encodeURIComponent(state.pixabayKey) +
-          "&q=" + encodeURIComponent(query) + "&image_type=" + imgType + "&orientation=horizontal&safesearch=true&per_page=8";
-        const res = await fetch(url);
-        const d = await res.json();
-        return (d.hits || []).map(function (h) {
-          return { url: h.webformatURL, credit: h.user || "Pixabay", license: "Pixabay Free Commercial" };
-        });
-      } catch (e) { return []; }
-    }
-
-    async function searchPexels(query) {
-      if (!state.pexelsKey) return [];
-      try {
-        const res = await fetch("https://api.pexels.com/v1/search?query=" + encodeURIComponent(query) + "&per_page=8&orientation=landscape", {
-          headers: { "Authorization": state.pexelsKey }
-        });
-        const d = await res.json();
-        return (d.photos || []).map(function (p) {
-          return { url: p.src.large, credit: p.photographer, license: "Pexels Free Commercial" };
-        });
-      } catch (e) { return []; }
-    }
-
-    async function searchOpenverse(query) {
-      try {
-        const url = "https://api.openverse.org/v1/images/?q=" + encodeURIComponent(query) +
-          "&license_type=commercial&extension=jpg,png&aspect_ratio=wide&size=medium,large&mature=false&page_size=8";
-        const res = await fetch(url);
-        if (!res.ok) return [];
-        const data = await res.json();
-        return (data.results || [])
-          .filter(function (r) { return r.thumbnail || (r.url && r.url.startsWith("https://")); })
-          .map(function (r) {
-            return {
-              url: r.thumbnail || r.url,
-              credit: (r.creator || "Creator").slice(0, 26),
-              license: (r.license ? "CC " + r.license.toUpperCase() : "Openverse Commercial")
-            };
-          });
-      } catch (e) { return []; }
-    }
-
-    async function searchWikimedia(query) {
-      try {
-        const url = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=" +
-          encodeURIComponent(query + " filetype:bitmap") + "&gsrlimit=12&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=800&format=json&origin=*";
-        const res = await fetch(url);
-        const data = await res.json();
-        const pages = (data.query && data.query.pages) ? Object.values(data.query.pages) : [];
-        const out = [];
-        pages.forEach(function (p) {
-          const info = p.imageinfo && p.imageinfo[0];
-          if (!info || !info.thumburl) return;
-          if (!/\.(jpg|jpeg|png|webp)$/i.test(info.url)) return;
-          // Only accept clear landscape photographs (skip tiny icons & vertical scans)
-          if (info.width && info.height && (info.width < 600 || info.height < 320 || info.width < info.height)) return;
-          const lic = (info.extmetadata && info.extmetadata.LicenseShortName) ? info.extmetadata.LicenseShortName.value : "CC / Wikimedia";
-          if (/non-free|fair use|copyrighted/i.test(lic)) return;
-          out.push({ url: info.thumburl, credit: p.title.replace("File:", "").replace(/\.[^/.]+$/, "").slice(0, 26), license: lic });
-        });
-        return out;
-      } catch (e) { return []; }
-    }
-
-    async function searchSingleSlotPhotos(query, niche) {
-      let results = [];
-      results = results.concat(await searchPixabay(query, niche));
-      if (results.length < 3) results = results.concat(await searchPexels(query));
-      if (results.length < 3) results = results.concat(await searchOpenverse(query));
-      if (results.length < 3) results = results.concat(await searchWikimedia(query));
-      return results;
-    }
-
-    function createFigureNode(slotId, img, altText) {
-      const fig = document.createElement("figure");
-      fig.setAttribute("data-slot", String(slotId));
-      fig.style.textAlign = "center";
-      fig.style.margin = "18px 0";
-      fig.innerHTML = `<img src="${escapeHtml(img.url)}" alt="${escapeHtml(altText)}" style="max-width:100%; height:auto; border-radius:8px;" /><figcaption style="font-size:12px; color:#666666; margin-top:4px;">Photo: ${escapeHtml(img.credit)} (${escapeHtml(img.license)})</figcaption>`;
-      return fig;
-    }
-
-    function insertAfterNode(newNode, referenceNode) {
-      if (referenceNode && referenceNode.parentNode) {
-        referenceNode.parentNode.insertBefore(newNode, referenceNode.nextSibling);
-      }
-    }
-
-    async function populateAndPlaceAllImages(queries, niche) {
-      const wantedCount = parseInt(el.imageCount.value, 10) || 3;
-      const fallbacks = NICHE_FALLBACK_KEYWORDS[niche] || ["technology", "learning", "workspace"];
-      el.imgPreviewWrap.innerHTML = "<span style='font-size:12px; color:#64748b;'>Finding topic photos...</span>";
-
-      state.slotImages = [[], [], []];
-      state.slotIndex = [0, 0, 0];
-      const usedUrls = {};
-
-      for (let s = 0; s < wantedCount; s++) {
-        let found = await searchSingleSlotPhotos(queries[s] || fallbacks[s], niche);
-        if (!found.length && fallbacks[s]) {
-          found = await searchSingleSlotPhotos(fallbacks[s], niche);
-        }
-        // Filter out already-used URLs from previous slots so every image is unique
-        const unique = found.filter(function (item) {
-          if (usedUrls[item.url]) return false;
-          return true;
-        });
-        state.slotImages[s] = unique.length ? unique : found;
-        if (state.slotImages[s].length) {
-          usedUrls[state.slotImages[s][0].url] = true;
-        }
-      }
-
-      // PROPER PLACEMENT INSIDE THE ARTICLE:
-      // Slot 0: Top of article
-      if (state.slotImages[0].length) {
-        const fig0 = createFigureNode(0, state.slotImages[0][0], el.postTitleInput.value);
-        el.articleEditor.insertBefore(fig0, el.articleEditor.firstChild);
-      }
-
-      const h2s = el.articleEditor.querySelectorAll("h2");
-      const ps = el.articleEditor.querySelectorAll("p");
-
-      // Slot 1: Right after Section 2 heading + its first paragraph (so image matches that section!)
-      if (wantedCount >= 2 && state.slotImages[1].length) {
-        const fig1 = createFigureNode(1, state.slotImages[1][0], (h2s[1] ? h2s[1].textContent : el.postTitleInput.value));
-        if (h2s.length >= 2) {
-          let anchor = h2s[1];
-          if (anchor.nextElementSibling && anchor.nextElementSibling.tagName === "P") {
-            anchor = anchor.nextElementSibling;
-          }
-          insertAfterNode(fig1, anchor);
-        } else if (ps.length >= 2) {
-          insertAfterNode(fig1, ps[1]);
-        } else {
-          el.articleEditor.appendChild(fig1);
-        }
-      }
-
-      // Slot 2: Right after Section 4 heading (or ~70% down) + its first paragraph
-      if (wantedCount >= 3 && state.slotImages[2].length) {
-        const targetH2 = h2s.length >= 4 ? h2s[3] : (h2s.length >= 3 ? h2s[2] : null);
-        const fig2 = createFigureNode(2, state.slotImages[2][0], (targetH2 ? targetH2.textContent : el.postTitleInput.value));
-        if (targetH2) {
-          let anchor = targetH2;
-          if (anchor.nextElementSibling && anchor.nextElementSibling.tagName === "P") {
-            anchor = anchor.nextElementSibling;
-          }
-          insertAfterNode(fig2, anchor);
-        } else if (ps.length >= 4) {
-          insertAfterNode(fig2, ps[ps.length - 2]);
-        } else {
-          el.articleEditor.appendChild(fig2);
-        }
-      }
-
-      // Reset active slot UI to Photo 1
-      state.activeSlot = 0;
-      document.querySelectorAll("[data-slot]").forEach(function (b, idx) {
-        b.classList.toggle("active-slot", idx === 0);
-      });
-      renderSlotPreview();
-    }
-
-    function updateSlotInEditor(slotId) {
-      const list = state.slotImages[slotId];
-      if (!list.length) return;
-      const img = list[state.slotIndex[slotId]];
-      const existingFig = el.articleEditor.querySelector(`figure[data-slot="${slotId}"]`);
-      const newFig = createFigureNode(slotId, img, el.postTitleInput.value);
-      if (existingFig && existingFig.parentNode) {
-        existingFig.parentNode.replaceChild(newFig, existingFig);
-      } else {
-        el.articleEditor.appendChild(newFig);
-      }
-      el.rawHtmlBox.value = el.articleEditor.innerHTML;
-    }
-
-    function renderSlotPreview() {
-      const s = state.activeSlot;
-      const list = state.slotImages[s];
-      if (!list || !list.length) {
-        el.imgPreviewWrap.innerHTML = "<span style='font-size:12px; color:#64748b; padding:10px; text-align:center;'>Click 🔍 Search Photo or 🎨 Banner!</span>";
-        el.imgMeta.textContent = "Photo " + (s + 1) + ": No photo loaded yet for this spot.";
-        return;
-      }
-      const idx = state.slotIndex[s];
-      const img = list[idx];
-      el.imgPreviewWrap.innerHTML = `<img src="${escapeHtml(img.url)}" alt="Photo ${s + 1}" />`;
-      el.imgMeta.textContent = `Photo ${s + 1} (${idx + 1}/${list.length}) • ${img.license} (${img.credit})`;
-    }
-
-    // ---------------- CUSTOM BANNER MAKER ----------------
-
-    function drawCustomBanner() {
+    function drawAttractiveBanner() {
       const canvas = el.bannerCanvas;
       const ctx = canvas.getContext("2d");
       const w = canvas.width, h = canvas.height;
-      const theme = BANNER_THEMES[state.bannerThemeIndex];
+      const s = BANNER_STYLES[state.bannerStyleIndex];
 
+      // Rich diagonal gradient
       const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, theme[0]);
-      grad.addColorStop(1, theme[1]);
+      grad.addColorStop(0, s.bg1);
+      grad.addColorStop(1, s.bg2);
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
+      // Soft decorative glow circles
       ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
-      ctx.beginPath(); ctx.arc(w - 110, 110, 220, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(120, h - 70, 160, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(w - 130, 120, 260, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(140, h - 60, 190, 0, Math.PI * 2); ctx.fill();
 
-      ctx.fillStyle = "rgba(255, 255, 255, 0.18)";
-      ctx.fillRect(70, 80, 380, 46);
+      // Subtle dot grid accent in top right
+      ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+      for (let gx = w - 260; gx < w - 50; gx += 26) {
+        for (let gy = 55; gy < 200; gy += 26) {
+          ctx.beginPath();
+          ctx.arc(gx, gy, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Left accent bar
+      ctx.fillStyle = s.accent;
+      ctx.fillRect(72, 76, 8, 48);
+
+      // Category pill badge
+      const catText = el.niche.value.toUpperCase();
+      ctx.font = "bold 21px Arial, sans-serif";
+      const badgeW = Math.min(540, ctx.measureText(catText).width + 44);
+      ctx.fillStyle = s.badgeBg;
+      roundRect(ctx, 96, 76, badgeW, 48, 24);
+      ctx.fill();
+
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 22px Arial, sans-serif";
-      ctx.fillText(el.niche.value.toUpperCase(), 90, 111);
+      ctx.fillText(catText, 118, 107);
 
-      const title = el.postTitleInput.value.trim() || el.topicInput.value.trim() || "Daily Trending Guide";
+      // Blog Title (Cleanly wrapped)
+      const title = el.postTitleInput.value.trim() || el.topicInput.value.trim() || "Latest Trending Guide";
       ctx.font = "bold 54px Arial, sans-serif";
+      ctx.fillStyle = "#ffffff";
       const words = title.split(" ");
-      let line = "", y = 220;
+      let line = "", y = 215, lineCount = 0;
       for (let i = 0; i < words.length; i++) {
         const testLine = line + words[i] + " ";
-        if (ctx.measureText(testLine).width > w - 150 && i > 0) {
-          ctx.fillText(line.trim(), 70, y);
+        if (ctx.measureText(testLine).width > w - 160 && i > 0) {
+          ctx.fillText(line.trim(), 72, y);
           line = words[i] + " ";
-          y += 70;
-          if (y > 490) break;
+          y += 72;
+          lineCount++;
+          if (lineCount >= 4) break;
         } else {
           line = testLine;
         }
       }
-      if (y <= 500) ctx.fillText(line.trim(), 70, y);
+      if (lineCount < 4) ctx.fillText(line.trim(), 72, y);
 
-      ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
-      ctx.font = "24px Arial, sans-serif";
-      ctx.fillText("100% Original Guide • 2026", 70, h - 55);
+      // Bottom divider & Brand footer
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(72, h - 105);
+      ctx.lineTo(w - 72, h - 105);
+      ctx.stroke();
+
+      ctx.fillStyle = s.accent;
+      ctx.font = "bold 25px Arial, sans-serif";
+      ctx.fillText(state.brandName, 72, h - 55);
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.font = "22px Arial, sans-serif";
+      const rightTag = "Original Guide • 2026";
+      const rightW = ctx.measureText(rightTag).width;
+      ctx.fillText(rightTag, w - 72 - rightW, h - 55);
     }
 
-    function downloadCustomBanner() {
-      drawCustomBanner();
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function downloadBannerPng() {
+      drawAttractiveBanner();
+      const slug = (el.postTitleInput.value || "banner").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 35);
       const link = document.createElement("a");
-      link.download = "blog-featured-banner.png";
+      link.download = slug + "-banner.png";
       link.href = el.bannerCanvas.toDataURL("image/png");
       link.click();
-      showToast("Banner PNG downloaded!");
+      showToast("Banner PNG downloaded! Upload it at the top of your Blogger post.");
     }
 
     // ---------------- COPY & BLOGGER PUBLISH ----------------
 
-    function copyFullPost() {
+    function copyFormattedArticle() {
       if (el.editorSection.classList.contains("hidden")) {
         showBoxMessage(el.publishError, "Please generate a blog post in Step 2 first!", true);
         return;
@@ -1514,7 +1238,7 @@ Getting started with **${topic}** is simple when you follow the right steps. Boo
       document.execCommand("copy");
       sel.removeAllRanges();
       document.body.removeChild(temp);
-      showToast("Full post + all placed photos copied!");
+      showToast("Formatted paragraphs copied! Paste into Blogger.");
     }
 
     async function sendToBlogger() {
@@ -1557,7 +1281,7 @@ Getting started with **${topic}** is simple when you follow the right steps. Boo
 
         el.publishResult.classList.remove("hidden");
         el.publishResult.innerHTML = isDraft
-          ? `✅ <strong>Saved as Draft!</strong> <a href="https://www.blogger.com/blog/posts/${encodeURIComponent(state.blogId)}" target="_blank" rel="noopener">Open Blogger to Review &amp; Publish</a>`
+          ? `✅ <strong>Saved as Draft!</strong> <a href="https://www.blogger.com/blog/posts/${encodeURIComponent(state.blogId)}" target="_blank" rel="noopener">Open Blogger to Upload Your Banner &amp; Publish</a>`
           : `🎉 <strong>Published Live!</strong> <a href="${escapeHtml(data.url)}" target="_blank" rel="noopener">View Live Post</a>`;
         showToast(isDraft ? "Saved to Blogger Drafts!" : "Published Live!");
       } catch (err) {
